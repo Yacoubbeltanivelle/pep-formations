@@ -1,0 +1,1007 @@
+{
+  "nodes": [
+    {
+      "id": "tsconfig_app_application_typescript_project",
+      "label": "Application TypeScript Project",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "lines 2-23",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "tsconfig_app_src_path_alias",
+      "label": "Application @ to src Path Alias",
+      "file_type": "code",
+      "source_file": "tsconfig.app.json",
+      "source_location": "lines 20-23",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "tsconfig_json_typescript_project_references",
+      "label": "TypeScript Project References",
+      "file_type": "code",
+      "source_file": "tsconfig.json",
+      "source_location": "lines 1-6",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "tsconfig_node_vite_node_typescript_project",
+      "label": "Vite Node TypeScript Project",
+      "file_type": "code",
+      "source_file": "tsconfig.node.json",
+      "source_location": "lines 2-16",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "vite_config_vite_react_tailwind_pipeline",
+      "label": "Vite React and Tailwind Pipeline",
+      "file_type": "code",
+      "source_file": "vite.config.ts",
+      "source_location": "lines 6-12",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "vite_config_src_path_alias",
+      "label": "Vite @ to src Path Alias",
+      "file_type": "code",
+      "source_file": "vite.config.ts",
+      "source_location": "lines 8-11",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "index_html_pep_application_shell",
+      "label": "PEP Formations Application Shell",
+      "file_type": "code",
+      "source_file": "index.html",
+      "source_location": "lines 1-14",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "index_html_root_mount_point",
+      "label": "React Root Mount Point",
+      "file_type": "code",
+      "source_file": "index.html",
+      "source_location": "line 11",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "index_html_main_typescript_entry",
+      "label": "Main TypeScript Entry Module",
+      "file_type": "code",
+      "source_file": "index.html",
+      "source_location": "line 12",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_implementation_plan",
+      "label": "PEP Formations Prototype V0 Implementation Plan",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 1-23",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_spa_architecture",
+      "label": "PEP V0 SPA Architecture",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 5-9",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_tailwind_design_tokens",
+      "label": "Tailwind V4 Design Tokens and Global Materials",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 42-67",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_self_hosted_typography",
+      "label": "Self-hosted Fontshare Typography",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 27-40",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_ui_primitives",
+      "label": "PEP Atomic UI Primitives",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 69-83",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_motion_abstractions",
+      "label": "Reusable Lenis and GSAP Motion Abstractions",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 85-99",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_formation_data_model",
+      "label": "Formation Mock Data Model",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 101-110",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_session_data_model",
+      "label": "Session Mock Data Model",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 101-110",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_design_system_showcase",
+      "label": "Design System Showcase Route",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 112-123",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_homepage_composition",
+      "label": "Ten-section Home Page Composition",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 125-139",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_accessibility_performance_polish",
+      "label": "Responsive Accessibility and Motion Performance Polish",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 141-149",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_build_visual_verification",
+      "label": "Build and Browser Visual Verification",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 22-23",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_prototype_v0_editorial_guardrails",
+      "label": "Prototype Editorial Guardrails",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 20-21",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_pep_impulse",
+      "label": "PEP Impulse Design System",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 1-15",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Donner à PEP Formations un prototype de site vitrine premium lui permettant de se projeter."
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_validated_selection",
+      "label": "Validated T3-B3-C1-A3-H1 Selection",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 13-29",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_c1_solar_direction",
+      "label": "C1 Solar Visual Direction",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 19-22",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_t3_tech_clean_typography",
+      "label": "T3 Tech-clean Typography",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 23-23 and 44-48",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_b3_glass_material",
+      "label": "B3 Glass Material System",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 24-24 and 50-61",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_a3_cinematic_blur",
+      "label": "A3 Cinematic Blur Reveal",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "line 26",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_h1_stretching_dot",
+      "label": "H1 Stretching Dot Button Hover",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "line 27",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_static_film_grain",
+      "label": "Static Film Grain",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "line 25 and lines 50-54",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Le grain reste statique afin d'éviter le coût GPU."
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_semantic_color_system",
+      "label": "PEP Semantic Color System",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 19-22 and 31-42",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "L'orange est réservé à l'action pour conserver une énergie maîtrisée, tandis que le turquoise identifie les données et le calendrier."
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_motion_system",
+      "label": "GSAP ScrollTrigger and Lenis Motion System",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 26-28 and 79-85",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_base_component_catalog",
+      "label": "PEP Base Component Catalog",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 57-61",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_homepage_information_architecture",
+      "label": "PEP Ten-section Homepage Information Architecture",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 63-77",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_mock_typescript_data",
+      "label": "Mock TypeScript Training Data",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 81-85",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_accessible_interaction",
+      "label": "Accessible Keyboard and Reduced-motion Interaction",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 81-85",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_v0_scope",
+      "label": "PEP Prototype V0 Scope",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 29-29 and 88-91",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_acceptance_criteria",
+      "label": "PEP V0 Acceptance Criteria",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 93-98",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "2026_07_14_pep_design_system_design_editorial_guardrails",
+      "label": "Design Specification Editorial Guardrails",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "line 77",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "tsconfig_json_typescript_project_references",
+      "target": "tsconfig_app_application_typescript_project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tsconfig.json",
+      "source_location": "line 4",
+      "weight": 1.0
+    },
+    {
+      "source": "tsconfig_json_typescript_project_references",
+      "target": "tsconfig_node_vite_node_typescript_project",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tsconfig.json",
+      "source_location": "line 5",
+      "weight": 1.0
+    },
+    {
+      "source": "tsconfig_node_vite_node_typescript_project",
+      "target": "vite_config_vite_react_tailwind_pipeline",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "tsconfig.node.json",
+      "source_location": "line 16",
+      "weight": 1.0
+    },
+    {
+      "source": "tsconfig_app_src_path_alias",
+      "target": "vite_config_src_path_alias",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "tsconfig.app.json",
+      "source_location": "lines 20-21",
+      "weight": 1.0
+    },
+    {
+      "source": "tsconfig_app_application_typescript_project",
+      "target": "2026_07_14_pep_prototype_v0_spa_architecture",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "tsconfig.app.json",
+      "source_location": "lines 4-23",
+      "weight": 1.0
+    },
+    {
+      "source": "vite_config_vite_react_tailwind_pipeline",
+      "target": "2026_07_14_pep_prototype_v0_spa_architecture",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "vite.config.ts",
+      "source_location": "lines 6-12",
+      "weight": 1.0
+    },
+    {
+      "source": "vite_config_vite_react_tailwind_pipeline",
+      "target": "2026_07_14_pep_prototype_v0_tailwind_design_tokens",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "vite.config.ts",
+      "source_location": "line 7",
+      "weight": 1.0
+    },
+    {
+      "source": "index_html_pep_application_shell",
+      "target": "index_html_root_mount_point",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
+      "source_location": "line 11",
+      "weight": 1.0
+    },
+    {
+      "source": "index_html_pep_application_shell",
+      "target": "index_html_main_typescript_entry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "index.html",
+      "source_location": "line 12",
+      "weight": 1.0
+    },
+    {
+      "source": "index_html_pep_application_shell",
+      "target": "2026_07_14_pep_prototype_v0_spa_architecture",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "index.html",
+      "source_location": "lines 10-12",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_implementation_plan",
+      "target": "2026_07_14_pep_design_system_design_pep_impulse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "line 11",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_implementation_plan",
+      "target": "2026_07_14_pep_design_system_design_pep_impulse",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "line 5",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_spa_architecture",
+      "target": "2026_07_14_pep_design_system_design_v0_scope",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 5-9",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_tailwind_design_tokens",
+      "target": "2026_07_14_pep_design_system_design_semantic_color_system",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 51-66",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_tailwind_design_tokens",
+      "target": "2026_07_14_pep_design_system_design_b3_glass_material",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 48-67",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_tailwind_design_tokens",
+      "target": "2026_07_14_pep_design_system_design_static_film_grain",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 65-67",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_self_hosted_typography",
+      "target": "2026_07_14_pep_design_system_design_t3_tech_clean_typography",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 31-39",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_ui_primitives",
+      "target": "2026_07_14_pep_design_system_design_base_component_catalog",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 69-83",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_ui_primitives",
+      "target": "2026_07_14_pep_design_system_design_h1_stretching_dot",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 75-82",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_ui_primitives",
+      "target": "2026_07_14_pep_design_system_design_b3_glass_material",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 78-80",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_motion_abstractions",
+      "target": "2026_07_14_pep_design_system_design_a3_cinematic_blur",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 90-99",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_motion_abstractions",
+      "target": "2026_07_14_pep_design_system_design_motion_system",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 85-99",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_motion_abstractions",
+      "target": "2026_07_14_pep_design_system_design_accessible_interaction",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 92-99",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_formation_data_model",
+      "target": "2026_07_14_pep_design_system_design_mock_typescript_data",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 103-109",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_session_data_model",
+      "target": "2026_07_14_pep_design_system_design_mock_typescript_data",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 103-109",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_session_data_model",
+      "target": "2026_07_14_pep_prototype_v0_formation_data_model",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "line 107",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_design_system_showcase",
+      "target": "2026_07_14_pep_design_system_design_pep_impulse",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 112-123",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_design_system_showcase",
+      "target": "2026_07_14_pep_design_system_design_base_component_catalog",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 118-123",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_homepage_composition",
+      "target": "2026_07_14_pep_design_system_design_homepage_information_architecture",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 125-139",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_homepage_composition",
+      "target": "2026_07_14_pep_prototype_v0_formation_data_model",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 132-134",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_homepage_composition",
+      "target": "2026_07_14_pep_prototype_v0_session_data_model",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 132-138",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_homepage_composition",
+      "target": "2026_07_14_pep_prototype_v0_motion_abstractions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 132-139",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_accessibility_performance_polish",
+      "target": "2026_07_14_pep_design_system_design_accessible_interaction",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 141-149",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_build_visual_verification",
+      "target": "2026_07_14_pep_design_system_design_acceptance_criteria",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "lines 22-23",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_prototype_v0_editorial_guardrails",
+      "target": "2026_07_14_pep_design_system_design_editorial_guardrails",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md",
+      "source_location": "line 20",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_pep_impulse",
+      "target": "2026_07_14_pep_design_system_design_validated_selection",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 13-15",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_validated_selection",
+      "target": "2026_07_14_pep_design_system_design_t3_tech_clean_typography",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 15-23",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_validated_selection",
+      "target": "2026_07_14_pep_design_system_design_b3_glass_material",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 15-24",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_validated_selection",
+      "target": "2026_07_14_pep_design_system_design_c1_solar_direction",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 15-22",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_validated_selection",
+      "target": "2026_07_14_pep_design_system_design_a3_cinematic_blur",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 15-26",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_validated_selection",
+      "target": "2026_07_14_pep_design_system_design_h1_stretching_dot",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 15-27",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_pep_impulse",
+      "target": "2026_07_14_pep_design_system_design_semantic_color_system",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 31-42",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_pep_impulse",
+      "target": "2026_07_14_pep_design_system_design_static_film_grain",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 25-25 and 50-54",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_pep_impulse",
+      "target": "2026_07_14_pep_design_system_design_motion_system",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 26-28 and 81-82",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_pep_impulse",
+      "target": "2026_07_14_pep_design_system_design_base_component_catalog",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 57-61",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_pep_impulse",
+      "target": "2026_07_14_pep_design_system_design_homepage_information_architecture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 63-77",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_pep_impulse",
+      "target": "2026_07_14_pep_design_system_design_v0_scope",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 29-29 and 88-91",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_pep_impulse",
+      "target": "2026_07_14_pep_design_system_design_acceptance_criteria",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 93-98",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_pep_impulse",
+      "target": "2026_07_14_pep_design_system_design_editorial_guardrails",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "line 77",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_motion_system",
+      "target": "2026_07_14_pep_design_system_design_a3_cinematic_blur",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 26-28",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_accessible_interaction",
+      "target": "2026_07_14_pep_design_system_design_motion_system",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 81-85",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_base_component_catalog",
+      "target": "2026_07_14_pep_design_system_design_b3_glass_material",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 57-61",
+      "weight": 1.0
+    },
+    {
+      "source": "2026_07_14_pep_design_system_design_base_component_catalog",
+      "target": "2026_07_14_pep_design_system_design_h1_stretching_dot",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md",
+      "source_location": "lines 55-60",
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "validated_pep_impulse_variant_mix",
+      "label": "Validated PEP Impulse Variant Mix",
+      "nodes": [
+        "2026_07_14_pep_design_system_design_validated_selection",
+        "2026_07_14_pep_design_system_design_t3_tech_clean_typography",
+        "2026_07_14_pep_design_system_design_b3_glass_material",
+        "2026_07_14_pep_design_system_design_c1_solar_direction",
+        "2026_07_14_pep_design_system_design_a3_cinematic_blur",
+        "2026_07_14_pep_design_system_design_h1_stretching_dot"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-14-pep-design-system-design.md"
+    },
+    {
+      "id": "pep_prototype_v0_implementation_layers",
+      "label": "PEP Prototype V0 Implementation Layers",
+      "nodes": [
+        "2026_07_14_pep_prototype_v0_implementation_plan",
+        "2026_07_14_pep_prototype_v0_spa_architecture",
+        "2026_07_14_pep_prototype_v0_tailwind_design_tokens",
+        "2026_07_14_pep_prototype_v0_ui_primitives",
+        "2026_07_14_pep_prototype_v0_motion_abstractions",
+        "2026_07_14_pep_prototype_v0_formation_data_model",
+        "2026_07_14_pep_prototype_v0_session_data_model",
+        "2026_07_14_pep_prototype_v0_design_system_showcase",
+        "2026_07_14_pep_prototype_v0_homepage_composition"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-14-pep-prototype-v0.md"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+
+/*
+  Design system « PEP Impulse » — direction TA-FA-M2 (validée client)
+  TA : Tanker display, titres monochromes uppercase
+  FA : sharp editorial — angles francs, coin coupé signature, radius = exception
+  M2 : accent « Signal » — barre-repère, jamais deux couleurs dans une phrase
+  C1 : crème solaire + grain film + aurora discrète (acquis)
+*/
+
+@theme {
+  /* Couleurs */
+  --color-creme: #f4efe7;
+  --color-ivoire: #fffdf8;
+  --color-ink: #171320;
+  --color-violet: #5b2e91;
+  --color-violet-deep: #3d1d66;
+  --color-orange: #ec520b;
+  --color-peche: #ff9d5c;
+  --color-turquoise: #2ec4b6;
+
+  /* Typographie */
+  --font-display: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  --font-grotesk: 'Cabinet Grotesk', sans-serif;
+  --font-sans: 'General Sans', sans-serif;
+  --text-hero: clamp(2.8rem, 9vw, 8.5rem);
+  --text-hero--line-height: 0.88;
+  --text-hero--letter-spacing: 0.005em;
+  --text-section: clamp(2rem, 4.6vw, 3.8rem);
+  --text-section--line-height: 0.92;
+  --text-section--letter-spacing: 0.01em;
+}
+
+/* ===== Base ===== */
+body {
+  @apply bg-creme text-ink font-sans antialiased;
+}
+
+::selection {
+  background: var(--color-orange);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+/* ===== Titres display (TA) ===== */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* M2 « Signal » : barre-repère monochrome à gauche du titre */
+.title-signal {
+  padding-left: clamp(1rem, 2.5vw, 2rem);
+  border-left: clamp(8px, 1vw, 14px) solid currentColor;
+}
+
+/* ===== Coin coupé — signature FA (écho de l'éclair) ===== */
+.cut {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+.cut-sm {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+/* ===== Grain film (statique) ===== */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.45;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+.grain-strong::after {
+  opacity: 0.7;
+}
+
+/* ===== Aurora Solaire (C1) ===== */
+.aurora-solaire {
+  position: relative;
+}
+.aurora-solaire::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  filter: blur(40px);
+  background:
+    radial-gradient(42% 55% at 78% 25%, rgba(236, 82, 11, 0.26), transparent 65%),
+    radial-gradient(38% 50% at 88% 68%, rgba(46, 196, 182, 0.22), transparent 60%),
+    radial-gradient(35% 45% at 60% 85%, rgba(91, 46, 145, 0.18), transparent 60%);
+}
+.aurora-dark::before {
+  opacity: 0.65;
+  background:
+    radial-gradient(45% 60% at 80% 20%, rgba(236, 82, 11, 0.38), transparent 60%),
+    radial-gradient(40% 55% at 15% 85%, rgba(46, 196, 182, 0.26), transparent 60%),
+    radial-gradient(50% 60% at 60% 100%, rgba(155, 92, 255, 0.32), transparent 65%);
+}
+
+/* ===== Ombres (rares — le relief vient des bordures) ===== */
+.shadow-soft {
+  box-shadow: 0 20px 60px rgba(23, 19, 32, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

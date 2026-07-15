@@ -1,0 +1,22 @@
+{
+  "0": "Roadmap et Design System",
+  "1": "Mouvement et Primitives UI",
+  "2": "Compilation TypeScript App",
+  "3": "D\u00e9pendances et Scripts Vite",
+  "4": "Shell et Langage Visuel",
+  "5": "Catalogue et Sessions Mock",
+  "6": "Compilation TypeScript Node",
+  "7": "Stack Runtime et Lancement",
+  "8": "Architecture SPA PEP",
+  "9": "D\u00e9pendances Motion et Provider",
+  "10": "Identit\u00e9 Favicon PEP",
+  "11": "Planche Design System",
+  "12": "Variantes de Badges",
+  "13": "Variantes de Boutons",
+  "14": "Hook de Reveal GSAP",
+  "15": "R\u00e9f\u00e9rences Projets TypeScript",
+  "16": "Alias de Sources",
+  "17": "Point Entr\u00e9e React",
+  "18": "Types Environnement Vite",
+  "19": "Configuration Vite"
+}

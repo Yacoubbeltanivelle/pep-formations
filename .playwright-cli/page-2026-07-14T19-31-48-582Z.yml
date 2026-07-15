@@ -1,0 +1,155 @@
+- main [ref=e3]:
+  - link "Aller aux propositions" [ref=e4] [cursor=pointer]:
+    - /url: "#title-options"
+  - navigation "Navigation de la planche de direction" [ref=e5]:
+    - link "PEP Formations, accueil" [ref=e6] [cursor=pointer]:
+      - /url: /
+      - img "PEP Formations et Conseils" [ref=e7]
+    - generic [ref=e8]:
+      - link "Design system initial" [ref=e9] [cursor=pointer]:
+        - /url: /design
+      - link "Comparer les titres" [ref=e10] [cursor=pointer]:
+        - /url: "#title-options"
+  - generic [ref=e11]:
+    - generic "Former des réflexes. Pas des slogans." [ref=e12]:
+      - heading "FORMER DES RÉFLEXES." [level=1] [ref=e14]
+      - generic [ref=e15]: PAS DES SLOGANS.
+    - generic [ref=e17]:
+      - paragraph [ref=e18]:
+        - text: Direction
+        - strong [ref=e19]: TA-FA
+        - text: ": Tanker, angles francs et une seule couleur dans les phrases. L’impact vient de la composition."
+      - link "Voir les quatre traitements" [ref=e20] [cursor=pointer]:
+        - /url: "#title-options"
+        - text: Voir les quatre traitements
+        - generic [ref=e21]: ↘
+    - complementary "Principes de direction" [ref=e22]:
+      - generic [ref=e23]: Sharp editorial
+      - generic [ref=e24]: Paris — France
+      - generic [ref=e25]: TA / FA
+  - generic "Thématiques de formation" [ref=e26]:
+    - generic [ref=e27]:
+      - generic [ref=e28]: Sauveteur secouriste du travail
+      - generic [ref=e30]: Habilitation électrique
+      - generic [ref=e32]: Équipier de première intervention
+      - generic [ref=e34]: Gestes et postures
+      - generic [ref=e36]: Sauveteur secouriste du travail
+      - generic [ref=e38]: Habilitation électrique
+      - generic [ref=e40]: Équipier de première intervention
+      - generic [ref=e42]: Gestes et postures
+  - generic [ref=e45]:
+    - generic [ref=e47]:
+      - heading "QUATRE FAÇONS DE CRÉER L’ACCENT." [level=2] [ref=e48]
+      - paragraph [ref=e49]: "Même phrase, même couleur, même fonte. Seule la mise en scène change. La proposition Signal est recommandée : elle reprend la logique de repère du secteur sans tomber dans l’esthétique chantier."
+      - list [ref=e50]:
+        - listitem [ref=e51]: Pas de mot orange dans un titre
+        - listitem [ref=e52]: Pas de radius par défaut
+        - listitem [ref=e53]: Une coupe oblique comme signature
+    - generic "Comparaison des traitements typographiques" [ref=e54]:
+      - article [ref=e55]:
+        - button "M1 Découpe" [ref=e56] [cursor=pointer]:
+          - generic [ref=e57]: M1
+          - generic [ref=e58]: Découpe
+        - generic:
+          - generic:
+            - generic: LA SÉCURITÉ
+            - generic: SE PRÉPARE.
+          - generic:
+            - strong: Le rythme vient de la coupe.
+            - paragraph: Deux lignes franches, une césure oblique et aucun mot coloré.
+          - button: Choisir TA-FA-M1
+      - article [ref=e59]:
+        - button "M2 Signal Choix conseillé" [expanded] [ref=e60] [cursor=pointer]:
+          - generic [ref=e61]: M2
+          - generic [ref=e62]: Signal
+          - generic [ref=e63]: Choix conseillé
+        - generic [ref=e64]:
+          - generic "La sécurité se prépare." [ref=e65]:
+            - generic [ref=e66]: LA SÉCURITÉ
+            - generic [ref=e67]: SE PRÉPARE.
+          - generic [ref=e68]:
+            - strong [ref=e69]: La hiérarchie devient signalétique.
+            - paragraph [ref=e70]: Une barre structure la lecture comme un repère de sécurité.
+          - button "Retenu — TA-FA-M2" [ref=e71] [cursor=pointer]
+      - article [ref=e72]:
+        - button "M3 Échelle" [ref=e73] [cursor=pointer]:
+          - generic [ref=e74]: M3
+          - generic [ref=e75]: Échelle
+        - generic:
+          - generic:
+            - generic: LA
+            - generic: SÉCURITÉ
+            - generic: SE PRÉPARE.
+          - generic:
+            - strong: Le sens passe par la proportion.
+            - paragraph: Le mot principal prend le volume, sans changer de couleur.
+          - button: Choisir TA-FA-M3
+      - article [ref=e76]:
+        - button "M4 Impulsion" [ref=e77] [cursor=pointer]:
+          - generic [ref=e78]: M4
+          - generic [ref=e79]: Impulsion
+        - generic:
+          - generic:
+            - generic: LA SÉCURITÉ
+            - generic: SE PRÉPARE.
+          - generic:
+            - strong: La marque traverse la phrase.
+            - paragraph: L’onde PEP s’insère dans la composition en monochrome.
+          - button: Choisir TA-FA-M4
+  - paragraph [ref=e82]:
+    - generic [ref=e83]: Une
+    - generic [ref=e84]: typographie
+    - generic [ref=e85]: forte
+    - generic [ref=e86]: ne
+    - generic [ref=e87]: souligne
+    - generic [ref=e88]: pas
+    - generic [ref=e89]: un
+    - generic [ref=e90]: mot
+    - generic [ref=e91]: avec
+    - generic [ref=e92]: une
+    - generic [ref=e93]: couleur.
+    - generic [ref=e94]: Elle
+    - generic [ref=e95]: organise
+    - generic [ref=e96]: la
+    - generic [ref=e97]: tension,
+    - generic [ref=e98]: le
+    - generic [ref=e99]: rythme
+    - generic [ref=e100]: et
+    - generic [ref=e101]: la
+    - generic [ref=e102]: lecture.
+  - generic [ref=e103]:
+    - generic [ref=e104]:
+      - heading "LE RADIUS DEVIENT UNE EXCEPTION." [level=2] [ref=e105]
+      - paragraph [ref=e106]: Les panneaux restent droits. Le biseau porte la signature. Les formes rondes sont réservées aux données, à l’état actif ou à un geste réellement interactif.
+    - generic [ref=e107]:
+      - article [ref=e108]:
+        - generic [ref=e109]: Bloc éditorial
+        - strong [ref=e110]: Coin coupé, lecture immédiate.
+      - article [ref=e112]:
+        - generic [ref=e113]: Réassurance
+        - strong [ref=e114]: Le sombre devient un chapitre, pas une carte.
+        - generic [ref=e115]:
+          - generic [ref=e116]: "15"
+          - generic [ref=e117]: sessions à venir
+      - article [ref=e118]:
+        - generic [ref=e119]: Donnée active
+        - strong [ref=e120]: Le cercle n’apparaît que lorsqu’il informe.
+        - generic "Aperçu de densité des sessions" [ref=e121]
+      - article [ref=e127]:
+        - generic [ref=e128]: Signature PEP
+        - strong [ref=e129]: L’impulsion sépare les chapitres.
+  - region [ref=e132]:
+    - generic [ref=e133]:
+      - heading "LE CODE RETENU DEVIENT LA RÈGLE DU SITE." [level=2] [ref=e134]
+      - paragraph [ref=e135]: Le choix sera ensuite appliqué au hero, aux titres de section, aux cartes de formation et aux panneaux de réassurance.
+    - generic [ref=e136]:
+      - button "Copier TA-FA-M2" [ref=e137] [cursor=pointer]:
+        - text: Copier TA-FA-M2
+        - generic [ref=e138]: ↗
+      - paragraph [ref=e139]: "Code prêt à copier : TA-FA-M2"
+  - generic [ref=e140]:
+    - generic [ref=e141]: PEP Formations et Conseils
+    - link "contact@pepformation.com" [ref=e142] [cursor=pointer]:
+      - /url: mailto:contact@pepformation.com
+    - link "06 52 83 18 77" [ref=e143] [cursor=pointer]:
+      - /url: tel:+33652831877

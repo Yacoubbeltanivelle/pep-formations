@@ -1,0 +1,859 @@
+.tafa-page {
+  --tafa-cream: #f4efe7;
+  --tafa-paper: #fffdf8;
+  --tafa-ink: #171320;
+  --tafa-violet: #5b2e91;
+  --tafa-orange: #ec520b;
+  --tafa-turquoise: #2ec4b6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--tafa-cream);
+  color: var(--tafa-ink);
+}
+
+.tafa-page *,
+.tafa-page *::before,
+.tafa-page *::after {
+  box-sizing: border-box;
+}
+
+.tafa-shell {
+  width: min(100% - clamp(2rem, 6vw, 8rem), 1520px);
+  margin-inline: auto;
+}
+
+.tafa-skip {
+  position: fixed;
+  z-index: 100;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  transform: translateY(-180%);
+  background: var(--tafa-orange);
+  color: var(--tafa-ink);
+  font-weight: 700;
+}
+
+.tafa-skip:focus {
+  transform: translateY(0);
+}
+
+.tafa-nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 96px;
+  border-bottom: 1px solid rgba(23, 19, 32, 0.24);
+}
+
+.tafa-brand {
+  display: block;
+  width: clamp(190px, 19vw, 280px);
+}
+
+.tafa-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+
+.tafa-nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.75rem);
+  font-size: 0.82rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tafa-nav-links a:not(.tafa-nav-action) {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.tafa-nav-action {
+  padding: 0.9rem 1.2rem;
+  background: var(--tafa-orange);
+  color: var(--tafa-ink);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+.tafa-hero {
+  position: relative;
+  min-height: min(900px, calc(100svh - 96px));
+  padding-block: clamp(6rem, 12vw, 11rem) clamp(6rem, 10vw, 9rem);
+}
+
+.tafa-hero-title {
+  max-width: 1280px;
+}
+
+.tafa-hero-line-mask {
+  overflow: hidden;
+  padding: 0.08em 0 0.02em;
+}
+
+.tafa-hero-line {
+  margin: 0;
+  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-size: clamp(2.5rem, 10.2vw, 9.5rem);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.tafa-hero-line--shift {
+  margin-left: clamp(1.5rem, 9vw, 9rem);
+}
+
+.tafa-hero-support {
+  display: grid;
+  grid-template-columns: minmax(0, 570px) auto;
+  align-items: end;
+  gap: 2rem;
+  margin-top: clamp(3rem, 7vw, 6rem);
+  padding-left: clamp(0rem, 9vw, 9rem);
+}
+
+.tafa-hero-support p {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.tafa-button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.tafa-button:hover {
+  transform: translateY(-3px);
+}
+
+.tafa-button--primary {
+  background: var(--tafa-orange);
+  color: var(--tafa-ink);
+}
+
+.tafa-signal-rail {
+  position: absolute;
+  top: 8rem;
+  right: 0;
+  display: flex;
+  height: 360px;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 1rem;
+  border-left: 1px solid rgba(23, 19, 32, 0.32);
+  writing-mode: vertical-rl;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tafa-marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--tafa-ink);
+  background: var(--tafa-ink);
+  color: var(--tafa-cream);
+}
+
+.tafa-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tafa-marquee 34s linear infinite;
+}
+
+.tafa-marquee span {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-size: clamp(1.4rem, 2.3vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tafa-marquee i {
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: currentColor;
+}
+
+@keyframes tafa-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tafa-comparison {
+  padding-block: clamp(8rem, 15vw, 15rem);
+}
+
+.tafa-comparison-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.36fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(3rem, 7vw, 8rem);
+}
+
+.tafa-pin-copy {
+  align-self: start;
+  max-width: 440px;
+}
+
+.tafa-pin-copy h2,
+.tafa-shapes-heading h2,
+.tafa-action h2 {
+  margin: 0;
+  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-size: clamp(3rem, 5.7vw, 6.5rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+}
+
+.tafa-pin-copy > p {
+  margin: 2rem 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.tafa-rule-list {
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: tafa-rule;
+}
+
+.tafa-rule-list li {
+  position: relative;
+  padding: 1rem 0 1rem 2.75rem;
+  border-top: 1px solid rgba(23, 19, 32, 0.28);
+  counter-increment: tafa-rule;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.tafa-rule-list li::before {
+  content: '0' counter(tafa-rule);
+  position: absolute;
+  left: 0;
+  color: rgba(23, 19, 32, 0.58);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.tafa-accordion {
+  display: flex;
+  min-width: 0;
+  height: clamp(620px, 72vh, 780px);
+  border: 1px solid var(--tafa-ink);
+  background: var(--tafa-paper);
+}
+
+.tafa-accordion-item {
+  position: relative;
+  flex: 0.72 1 0;
+  min-width: 76px;
+  overflow: hidden;
+  border-right: 1px solid var(--tafa-ink);
+  background: var(--tafa-paper);
+  transition: flex 600ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms ease;
+}
+
+.tafa-accordion-item:last-child {
+  border-right: 0;
+}
+
+.tafa-accordion-item.is-active {
+  flex: 4.2 1 0;
+}
+
+.tafa-accordion-item.is-selected::after {
+  content: '';
+  position: absolute;
+  z-index: 5;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: var(--tafa-orange);
+}
+
+.tafa-accordion-trigger {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.4rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tafa-accordion-item:not(.is-active) .tafa-accordion-trigger {
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.tafa-accordion-item.is-active .tafa-accordion-trigger {
+  inset: 0 0 auto;
+  height: 84px;
+  border-bottom: 1px solid rgba(23, 19, 32, 0.22);
+}
+
+.tafa-treatment-code {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.tafa-treatment-name {
+  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.tafa-accordion-item:not(.is-active) .tafa-treatment-name {
+  margin-top: 0.75rem;
+  writing-mode: vertical-rl;
+}
+
+.tafa-treatment-recommendation {
+  margin-left: auto;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--tafa-orange);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tafa-accordion-item:not(.is-active) .tafa-treatment-recommendation {
+  display: none;
+}
+
+.tafa-accordion-content {
+  position: absolute;
+  inset: 84px 0 0;
+  display: flex;
+  min-width: 520px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease 80ms;
+}
+
+.tafa-accordion-item.is-active .tafa-accordion-content {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tafa-sample {
+  color: var(--tafa-ink);
+  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.tafa-sample--cut {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1rem;
+  font-size: clamp(4.2rem, 7vw, 7.8rem);
+  line-height: 0.78;
+  letter-spacing: 0.01em;
+}
+
+.tafa-sample--cut span:last-child {
+  position: relative;
+  margin: 0.24em 0 0 0.7em;
+  padding-left: 0.28em;
+}
+
+.tafa-sample--cut span:last-child::before {
+  content: '';
+  position: absolute;
+  top: -0.03em;
+  bottom: 0.02em;
+  left: 0;
+  width: 0.08em;
+  transform: skewX(-18deg);
+  background: currentColor;
+}
+
+.tafa-sample--signal {
+  display: grid;
+  align-content: center;
+  min-height: 300px;
+  padding-left: 2rem;
+  border-left: 14px solid currentColor;
+  font-size: clamp(4rem, 6.4vw, 7rem);
+  line-height: 0.78;
+}
+
+.tafa-sample--signal span:last-child {
+  font-size: 0.86em;
+  letter-spacing: 0.09em;
+}
+
+.tafa-sample--scale {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  column-gap: 0.75rem;
+  padding-top: 1rem;
+}
+
+.tafa-sample-small {
+  padding-bottom: 0.6rem;
+  font-size: clamp(2rem, 3vw, 3.5rem);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.tafa-sample-large {
+  font-size: clamp(5.3rem, 9vw, 10rem);
+  line-height: 0.72;
+  letter-spacing: -0.015em;
+}
+
+.tafa-sample-tail {
+  grid-column: 2;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 5px solid currentColor;
+  font-size: clamp(2.6rem, 4vw, 4.5rem);
+  letter-spacing: 0.13em;
+}
+
+.tafa-sample--impulse {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 330px;
+  font-size: clamp(4.1rem, 6.5vw, 7.2rem);
+  line-height: 0.8;
+}
+
+.tafa-sample-wave {
+  display: inline-flex;
+  width: clamp(130px, 14vw, 220px);
+  align-items: center;
+}
+
+.tafa-sample-wave svg {
+  width: 100%;
+}
+
+.tafa-treatment-copy {
+  max-width: 480px;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(23, 19, 32, 0.25);
+}
+
+.tafa-treatment-copy strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.tafa-treatment-copy p {
+  margin: 0.5rem 0 0;
+  color: rgba(23, 19, 32, 0.68);
+  line-height: 1.55;
+}
+
+.tafa-select-button {
+  width: fit-content;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--tafa-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tafa-ink);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.tafa-select-button:hover,
+.tafa-accordion-item.is-selected .tafa-select-button {
+  border-color: var(--tafa-orange);
+  background: var(--tafa-orange);
+  color: var(--tafa-ink);
+}
+
+.tafa-manifesto {
+  padding-block: clamp(8rem, 18vw, 18rem);
+  background: var(--tafa-ink);
+  color: var(--tafa-cream);
+}
+
+.tafa-manifesto-copy {
+  max-width: 1320px;
+  margin: 0;
+  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-size: clamp(3.2rem, 7.6vw, 8.6rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.tafa-shapes {
+  padding-block: clamp(8rem, 15vw, 15rem);
+}
+
+.tafa-shapes-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+  align-items: end;
+  gap: 3rem;
+  margin-bottom: clamp(4rem, 8vw, 8rem);
+}
+
+.tafa-shapes-heading p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.tafa-shape-grid {
+  display: grid;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--tafa-ink);
+  border: 1px solid var(--tafa-ink);
+}
+
+.tafa-shape-card {
+  position: relative;
+  grid-column: span 6;
+  display: flex;
+  min-height: 360px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.75rem, 4vw, 4rem);
+  background: var(--tafa-paper);
+  color: var(--tafa-ink);
+}
+
+.tafa-shape-card > span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.tafa-shape-card > strong {
+  max-width: 580px;
+  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-size: clamp(2.5rem, 4.5vw, 5rem);
+  font-weight: 400;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.tafa-shape-card--cut {
+  clip-path: polygon(0 0, calc(100% - 74px) 0, 100% 74px, 100% 100%, 0 100%);
+}
+
+.tafa-corner-diagram {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 74px;
+  height: 74px;
+  border-left: 1px solid var(--tafa-ink);
+  transform: rotate(45deg) translate(21px, -52px);
+  transform-origin: center;
+}
+
+.tafa-shape-card--ink {
+  background: var(--tafa-ink);
+  color: var(--tafa-cream);
+}
+
+.tafa-stat-line {
+  display: flex;
+  align-items: end;
+  gap: 1.25rem;
+  border-top: 1px solid rgba(244, 239, 231, 0.4);
+  padding-top: 1rem;
+}
+
+.tafa-stat-line b {
+  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-size: 5rem;
+  font-weight: 400;
+  line-height: 0.75;
+}
+
+.tafa-stat-line small {
+  max-width: 100px;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.tafa-shape-card--signal {
+  background: #e9f5f1;
+}
+
+.tafa-data-dots {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tafa-data-dots i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--tafa-ink);
+  border-radius: 50%;
+}
+
+.tafa-data-dots i.is-active {
+  width: 24px;
+  height: 24px;
+  border-color: var(--tafa-turquoise);
+  background: var(--tafa-turquoise);
+}
+
+.tafa-shape-card--wave {
+  background: var(--tafa-violet);
+  color: var(--tafa-paper);
+}
+
+.tafa-shape-wave {
+  width: min(100%, 420px);
+}
+
+.tafa-action {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.6fr);
+  align-items: end;
+  gap: clamp(3rem, 8vw, 9rem);
+  margin-bottom: clamp(4rem, 8vw, 8rem);
+  padding: clamp(3rem, 7vw, 7rem);
+  background: var(--tafa-violet);
+  color: var(--tafa-paper);
+  clip-path: polygon(0 0, calc(100% - 72px) 0, 100% 72px, 100% 100%, 0 100%);
+}
+
+.tafa-action h2 {
+  max-width: 860px;
+}
+
+.tafa-action p {
+  max-width: 650px;
+  margin: 2rem 0 0;
+  line-height: 1.6;
+}
+
+.tafa-action-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.tafa-copy-status {
+  margin: 0 !important;
+  color: rgba(255, 253, 248, 0.74);
+  font-size: 0.78rem;
+}
+
+.tafa-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 2rem 3rem;
+  border-top: 1px solid rgba(23, 19, 32, 0.32);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.tafa-page :focus-visible {
+  outline: 3px solid var(--tafa-orange);
+  outline-offset: 4px;
+  border-radius: 0;
+}
+
+@media (max-width: 1023px) {
+  .tafa-signal-rail {
+    display: none;
+  }
+
+  .tafa-comparison-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tafa-pin-copy {
+    max-width: 760px;
+  }
+
+  .tafa-accordion {
+    height: 720px;
+  }
+
+  .tafa-shapes-heading,
+  .tafa-action {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .tafa-nav {
+    min-height: 80px;
+  }
+
+  .tafa-brand {
+    width: 170px;
+  }
+
+  .tafa-nav-links a:not(.tafa-nav-action) {
+    display: none;
+  }
+
+  .tafa-nav-action {
+    padding: 0.75rem 0.9rem;
+    font-size: 0.66rem;
+  }
+
+  .tafa-hero {
+    min-height: auto;
+    padding-block: 6rem 7rem;
+  }
+
+  .tafa-hero-line--shift {
+    margin-left: 1rem;
+  }
+
+  .tafa-hero-support {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+  }
+
+  .tafa-button {
+    width: 100%;
+  }
+
+  .tafa-accordion {
+    display: block;
+    height: auto;
+    border-bottom: 0;
+  }
+
+  .tafa-accordion-item {
+    min-height: 88px;
+    border-right: 0;
+    border-bottom: 1px solid var(--tafa-ink);
+    transition: min-height 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tafa-accordion-item.is-active {
+    min-height: 650px;
+  }
+
+  .tafa-accordion-trigger,
+  .tafa-accordion-item:not(.is-active) .tafa-accordion-trigger {
+    inset: 0 0 auto;
+    height: 88px;
+    flex-direction: row;
+    justify-content: flex-start;
+    border-bottom: 0;
+  }
+
+  .tafa-accordion-item:not(.is-active) .tafa-treatment-name {
+    margin-top: 0;
+    writing-mode: horizontal-tb;
+  }
+
+  .tafa-accordion-content {
+    inset: 88px 0 0;
+    min-width: 0;
+    padding: 1.5rem;
+  }
+
+  .tafa-sample--cut,
+  .tafa-sample--signal,
+  .tafa-sample--impulse {
+    font-size: clamp(3.2rem, 14vw, 5rem);
+  }
+
+  .tafa-sample--scale {
+    transform: scale(0.86);
+    transform-origin: left center;
+  }
+
+  .tafa-shape-card {
+    grid-column: span 12;
+    min-height: 320px;
+  }
+
+  .tafa-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tafa-marquee-track {
+    animation: none;
+  }
+
+  .tafa-accordion-item,
+  .tafa-accordion-content,
+  .tafa-button {
+    transition: none;
+  }
+
+  .tafa-manifesto-word {
+    opacity: 1 !important;
+  }
+}
