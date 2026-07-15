@@ -233,7 +233,7 @@ export default function DirectionTAFA() {
 
         <div className="tafa-hero-support">
           <p>
-            Direction <strong>TA-FA</strong> : Tanker, angles francs et une seule couleur dans les
+            Direction <strong>TA-FA</strong> : Montserrat ExtraBold, angles francs et une seule couleur dans les
             phrases. L’impact vient de la composition.
           </p>
           <a className="tafa-button tafa-button--primary" href="#title-options">

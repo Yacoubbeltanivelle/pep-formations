@@ -26,7 +26,7 @@ Commandes : `npm run dev` · `npm run build` (doit toujours passer, TS strict) �
 
 ## Direction artistique validée : « TA-FA-M2 » (NE PAS changer sans accord)
 
-- **TA** — titres en **Tanker** (`.display`, uppercase, **monochrome**). **Jamais deux couleurs dans une phrase.**
+- **TA** — titres en **Montserrat ExtraBold** (`.display`, uppercase, **monochrome**), choisie pour rappeler le lettrage du logo. **Jamais deux couleurs dans une phrase.**
 - **M2 « Signal »** — accent des titres via la classe `.title-signal` (barre-repère verticale à gauche).
 - **FA « sharp editorial »** — angles francs, **le radius est une exception** (uniquement points de calendrier
   et point des boutons). Signature = **coin coupé** (`.cut` / `.cut-sm`). Relief par bordures 1px, pas d'ombres.
@@ -43,7 +43,7 @@ src/
   App.tsx             # routes (LenisProvider en racine)
   styles/
     global.css        # @theme (tokens) + classes utilitaires (.display .title-signal .cut .grain .aurora-*)
-    fonts.css         # @font-face (Tanker, Cabinet Grotesk, General Sans)
+    fonts.css         # @font-face (Montserrat, Cabinet Grotesk, General Sans)
     direction-tafa.css# styles de la planche /direction (isolés)
   components/
     ui/               # primitives réutilisables — TOUJOURS réutiliser (voir DESIGN-SYSTEM.md)

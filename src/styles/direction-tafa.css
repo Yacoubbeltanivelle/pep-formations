@@ -100,7 +100,7 @@
 
 .tafa-hero-line {
   margin: 0;
-  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-family: 'Montserrat', 'Cabinet Grotesk', sans-serif;
   font-size: clamp(2.5rem, 10.2vw, 9.5rem);
   font-weight: 400;
   line-height: 0.82;
@@ -190,7 +190,7 @@
   align-items: center;
   gap: 2.5rem;
   padding: 1.25rem 1.5rem;
-  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-family: 'Montserrat', 'Cabinet Grotesk', sans-serif;
   font-size: clamp(1.4rem, 2.3vw, 2.2rem);
   font-weight: 400;
   letter-spacing: 0.035em;
@@ -231,7 +231,7 @@
 .tafa-shapes-heading h2,
 .tafa-action h2 {
   margin: 0;
-  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-family: 'Montserrat', 'Cabinet Grotesk', sans-serif;
   font-size: clamp(3rem, 5.7vw, 6.5rem);
   font-weight: 400;
   line-height: 0.88;
@@ -339,7 +339,7 @@
 }
 
 .tafa-treatment-name {
-  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-family: 'Montserrat', 'Cabinet Grotesk', sans-serif;
   font-size: 1.7rem;
   font-weight: 400;
   letter-spacing: 0.03em;
@@ -386,7 +386,7 @@
 
 .tafa-sample {
   color: var(--tafa-ink);
-  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-family: 'Montserrat', 'Cabinet Grotesk', sans-serif;
   font-weight: 400;
   text-transform: uppercase;
 }
@@ -532,7 +532,7 @@
 .tafa-manifesto-copy {
   max-width: 1320px;
   margin: 0;
-  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-family: 'Montserrat', 'Cabinet Grotesk', sans-serif;
   font-size: clamp(3.2rem, 7.6vw, 8.6rem);
   font-weight: 400;
   line-height: 0.92;
@@ -587,7 +587,7 @@
 
 .tafa-shape-card > strong {
   max-width: 580px;
-  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-family: 'Montserrat', 'Cabinet Grotesk', sans-serif;
   font-size: clamp(2.5rem, 4.5vw, 5rem);
   font-weight: 400;
   line-height: 0.94;
@@ -623,7 +623,7 @@
 }
 
 .tafa-stat-line b {
-  font-family: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  font-family: 'Montserrat', 'Cabinet Grotesk', sans-serif;
   font-size: 5rem;
   font-weight: 400;
   line-height: 0.75;

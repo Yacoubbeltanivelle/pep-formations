@@ -40,7 +40,7 @@ export default function NotFound() {
           </p>
           <h1
             id="not-found-title"
-            className="display title-signal mt-6 max-w-[9ch] text-[clamp(3.2rem,10vw,8rem)] leading-[0.86]"
+            className="display title-signal mt-6 max-w-[9ch] text-[clamp(2.5rem,7vw,5rem)] leading-[0.9]"
           >
             Page
             <br />

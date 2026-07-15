@@ -1,9 +1,9 @@
-/* Polices auto-hébergées (Fontshare — licence ITF Free Font License) */
+/* Polices auto-hébergées (Fontshare + Google Fonts, licences libres) */
 
 @font-face {
-  font-family: 'Tanker';
-  src: url('/fonts/Tanker-Regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Montserrat';
+  src: url('/fonts/Montserrat-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
