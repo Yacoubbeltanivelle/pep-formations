@@ -1,6 +1,17 @@
-export type Theme = 'Incendie' | 'Secourisme' | 'Gestes & postures' | 'Habilitations'
+export type Theme =
+  | 'Incendie'
+  | 'Secourisme'
+  | 'Gestes & postures'
+  | 'Habilitations'
+  | 'Travail en hauteur'
+  | 'Prévention des risques'
 export type Modalite = 'Inter' | 'Intra'
 export type Public = 'B2B' | 'B2C'
+
+export interface ProgrammeModule {
+  titre: string
+  points: string[]
+}
 
 export interface Formation {
   id: string
@@ -12,9 +23,21 @@ export interface Formation {
   duree: string
   modalites: Modalite[]
   publics: Public[]
-  /** Chemin public du visuel de la formation */
   image: string
   imageAlt: string
+  objectifs: string[]
+  prerequis: string
+  /** Description en texte libre du public visé */
+  public: string
+  programme: ProgrammeModule[]
+  modalitesPedagogiques: string
+  evaluation: string
+  livrables: string[]
+  /** Ex. « À partir de 180 € HT / stagiaire (indicatif) » */
+  tarifIndicatif: string
+  /** Mention accessibilité handicap (Qualiopi) */
+  accessibilitePSH: string
+  prix?: number
 }
 
 export interface Session {
