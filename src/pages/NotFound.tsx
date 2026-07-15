@@ -4,7 +4,7 @@ import { PulseLine } from '@/components/ui'
 
 const primaryLinkClasses = [
   'cut-sm group inline-flex items-center gap-2.5 bg-orange px-6 py-3.5',
-  'font-sans text-[0.95rem] font-semibold leading-none text-white',
+  'font-sans text-[0.95rem] font-semibold leading-none text-ink',
   'transition-transform duration-300 hover:-translate-y-0.5',
 ].join(' ')
 
@@ -14,12 +14,12 @@ const secondaryLinkClasses = [
   'transition-transform duration-300 hover:-translate-y-0.5',
 ].join(' ')
 
-function LinkDot({ tone }: { tone: 'light' | 'orange' }) {
+function LinkDot({ tone }: { tone: 'ink' | 'orange' }) {
   return (
     <span
       aria-hidden="true"
       className={`h-2 w-2 rounded-full transition-[width] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:w-6 ${
-        tone === 'light' ? 'bg-white' : 'bg-orange'
+        tone === 'ink' ? 'bg-ink' : 'bg-orange'
       }`}
     />
   )
@@ -40,6 +40,7 @@ export default function NotFound() {
           </p>
           <h1
             id="not-found-title"
+            aria-label="Page introuvable."
             className="display title-signal mt-6 max-w-[9ch] text-[clamp(2.5rem,7vw,5rem)] leading-[0.9]"
           >
             Page
@@ -54,7 +55,7 @@ export default function NotFound() {
           <nav aria-label="Liens de retour" className="mt-9 flex flex-wrap items-center gap-4">
             <Link to="/" className={primaryLinkClasses}>
               Retour à l’accueil
-              <LinkDot tone="light" />
+              <LinkDot tone="ink" />
             </Link>
             <Link to="/formations" className={secondaryLinkClasses}>
               Voir le catalogue
@@ -62,7 +63,7 @@ export default function NotFound() {
             </Link>
             <Link
               to="/contact"
-              className="font-semibold text-orange underline-offset-4 transition-colors hover:underline"
+              className="font-semibold text-orange-deep underline-offset-4 transition-colors hover:underline"
             >
               Nous contacter →
             </Link>

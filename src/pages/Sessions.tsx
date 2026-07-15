@@ -9,7 +9,41 @@ const moisFr = [
   'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
   'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
 ]
-const joursFr = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
+const joursFr = [
+  { court: 'L', long: 'Lundi' },
+  { court: 'M', long: 'Mardi' },
+  { court: 'M', long: 'Mercredi' },
+  { court: 'J', long: 'Jeudi' },
+  { court: 'V', long: 'Vendredi' },
+  { court: 'S', long: 'Samedi' },
+  { court: 'D', long: 'Dimanche' },
+] as const
+
+function monthIndex(year: number, month: number) {
+  return year * 12 + month
+}
+
+function cursorFromMonthIndex(index: number) {
+  return { year: Math.floor(index / 12), month: index % 12 }
+}
+
+function sessionMonthIndex(isoDate: string) {
+  const [year, month] = isoDate.split('-').map(Number)
+  return monthIndex(year, month - 1)
+}
+
+function formatCalendarDay(year: number, month: number, day: number) {
+  return new Date(year, month, day).toLocaleDateString('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+}
+
+const sessionMonthIndexes = sessions.map((session) => sessionMonthIndex(session.date))
+const minSessionMonthIndex = Math.min(...sessionMonthIndexes)
+const maxSessionMonthIndex = Math.max(...sessionMonthIndexes)
 
 function byId(id: string) {
   return formations.find((f) => f.id === id)
@@ -34,10 +68,16 @@ function tabClass(active: boolean) {
 
 export default function Sessions() {
   const today = new Date()
+  const currentMonthIndex = monthIndex(today.getFullYear(), today.getMonth())
+  const initialMonthIndex = Math.min(
+    maxSessionMonthIndex,
+    Math.max(minSessionMonthIndex, currentMonthIndex),
+  )
+  const initialCursor = cursorFromMonthIndex(initialMonthIndex)
   const [view, setView] = useState<'calendrier' | 'liste'>('calendrier')
-  const [cursor, setCursor] = useState({ year: today.getFullYear(), month: today.getMonth() })
+  const [cursor, setCursor] = useState(initialCursor)
   const [selected, setSelected] = useState<string | null>(() =>
-    firstSessionInMonth(today.getFullYear(), today.getMonth()),
+    firstSessionInMonth(initialCursor.year, initialCursor.month),
   )
   const [filterTheme, setFilterTheme] = useState('')
   const [filterLieu, setFilterLieu] = useState('')
@@ -57,16 +97,18 @@ export default function Sessions() {
     return map
   }, [])
 
-  const prevMonth = () =>
-    setCursor((c) =>
-      c.month === 0 ? { year: c.year - 1, month: 11 } : { year: c.year, month: c.month - 1 },
-    )
-  const nextMonth = () =>
-    setCursor((c) =>
-      c.month === 11 ? { year: c.year + 1, month: 0 } : { year: c.year, month: c.month + 1 },
-    )
-
   const { year, month } = cursor
+  const visibleMonthIndex = monthIndex(year, month)
+  const canShowPreviousMonth = visibleMonthIndex > minSessionMonthIndex
+  const canShowNextMonth = visibleMonthIndex < maxSessionMonthIndex
+  const prevMonth = () => {
+    if (!canShowPreviousMonth) return
+    setCursor(cursorFromMonthIndex(visibleMonthIndex - 1))
+  }
+  const nextMonth = () => {
+    if (!canShowNextMonth) return
+    setCursor(cursorFromMonthIndex(visibleMonthIndex + 1))
+  }
   const daysInMonth = new Date(year, month + 1, 0).getDate()
   // getDay(): 0 = dimanche → offset lundi-premier
   const offset = (new Date(year, month, 1).getDay() + 6) % 7
@@ -127,12 +169,11 @@ export default function Sessions() {
       <section className="mx-auto w-[min(100%-3rem,1400px)] py-12 sm:py-16">
 
         {/* View tabs */}
-        <div role="tablist" aria-label="Mode d'affichage des sessions" className="mb-8 flex gap-2">
+        <div role="group" aria-label="Mode d'affichage des sessions" className="mb-8 flex gap-2">
           <button
-            role="tab"
             type="button"
             id="tab-calendrier"
-            aria-selected={view === 'calendrier'}
+            aria-pressed={view === 'calendrier'}
             aria-controls="view-calendrier"
             onClick={() => setView('calendrier')}
             className={tabClass(view === 'calendrier')}
@@ -140,10 +181,9 @@ export default function Sessions() {
             Calendrier
           </button>
           <button
-            role="tab"
             type="button"
             id="tab-liste"
-            aria-selected={view === 'liste'}
+            aria-pressed={view === 'liste'}
             aria-controls="view-liste"
             onClick={() => setView('liste')}
             className={tabClass(view === 'liste')}
@@ -156,8 +196,8 @@ export default function Sessions() {
         {view === 'calendrier' && (
           <div
             id="view-calendrier"
-            role="tabpanel"
-            aria-labelledby="tab-calendrier"
+            role="region"
+            aria-label="Vue calendrier des sessions"
             className="grid gap-8 lg:grid-cols-[420px_1fr]"
           >
             <Card>
@@ -166,19 +206,25 @@ export default function Sessions() {
                 <button
                   type="button"
                   aria-label="Mois précédent"
+                  aria-disabled={!canShowPreviousMonth}
                   onClick={prevMonth}
-                  className="flex h-9 w-9 items-center justify-center text-lg text-ink transition-colors hover:text-orange focus-visible:outline-2 focus-visible:outline-orange"
+                  className="flex h-9 w-9 items-center justify-center text-lg text-ink transition-colors hover:text-orange focus-visible:outline-2 focus-visible:outline-orange aria-disabled:cursor-not-allowed aria-disabled:text-ink/25 aria-disabled:hover:text-ink/25"
                 >
                   ←
                 </button>
-                <p className="font-grotesk text-xl font-extrabold">
+                <p
+                  className="font-grotesk text-xl font-extrabold"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
                   {moisFr[month]} {year}
                 </p>
                 <button
                   type="button"
                   aria-label="Mois suivant"
+                  aria-disabled={!canShowNextMonth}
                   onClick={nextMonth}
-                  className="flex h-9 w-9 items-center justify-center text-lg text-ink transition-colors hover:text-orange focus-visible:outline-2 focus-visible:outline-orange"
+                  className="flex h-9 w-9 items-center justify-center text-lg text-ink transition-colors hover:text-orange focus-visible:outline-2 focus-visible:outline-orange aria-disabled:cursor-not-allowed aria-disabled:text-ink/25 aria-disabled:hover:text-ink/25"
                 >
                   →
                 </button>
@@ -186,12 +232,14 @@ export default function Sessions() {
 
               {/* Day grid */}
               <div className="mt-5 grid grid-cols-7 gap-1.5 text-center">
-                {joursFr.map((j, i) => (
+                {joursFr.map(({ court, long }) => (
                   <span
-                    key={i}
-                    className="pb-1 text-[0.65rem] font-semibold uppercase text-ink/40"
+                    key={long}
+                    className="pb-1 text-[0.65rem] font-semibold uppercase text-ink/60"
                   >
-                    {j}
+                    <abbr title={long} aria-label={long} className="no-underline">
+                      {court}
+                    </abbr>
                   </span>
                 ))}
                 {Array.from({ length: offset }).map((_, i) => (
@@ -202,22 +250,24 @@ export default function Sessions() {
                   const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
                   const has = sessionsByDay.has(iso)
                   const isSelected = selected === iso
+                  const dateLabel = formatCalendarDay(year, month, day)
+                  const sessionCount = sessionsByDay.get(iso)?.length ?? 0
                   return (
                     <button
                       key={iso}
                       type="button"
                       disabled={!has}
                       onClick={() => setSelected(iso)}
-                      aria-pressed={isSelected}
+                      aria-pressed={has ? isSelected : undefined}
                       aria-label={
                         has
-                          ? `${day} ${moisFr[month]} — ${sessionsByDay.get(iso)!.length} session(s)`
-                          : `${day} ${moisFr[month]} — aucune session`
+                          ? `${dateLabel} — ${sessionCount} session${sessionCount > 1 ? 's' : ''} ouverte${sessionCount > 1 ? 's' : ''}`
+                          : `${dateLabel} — aucune session`
                       }
                       className={[
                         'flex aspect-square flex-col items-center justify-center gap-0.5 text-sm',
                         isSelected
-                          ? 'bg-orange font-semibold text-white'
+                          ? 'bg-orange font-semibold text-ink'
                           : has
                             ? 'cursor-pointer font-medium hover:bg-ink/5'
                             : 'text-ink/35',
@@ -229,7 +279,7 @@ export default function Sessions() {
                           aria-hidden="true"
                           className={[
                             'block h-1.5 w-1.5 rounded-full',
-                            isSelected ? 'bg-white' : 'bg-turquoise',
+                            isSelected ? 'bg-ink' : 'bg-turquoise',
                           ].join(' ')}
                         />
                       )}
@@ -263,7 +313,7 @@ export default function Sessions() {
                             {f ? (
                               <Link
                                 to={`/formations/${f.slug}`}
-                                className="hover:text-orange hover:underline underline-offset-4"
+                                className="hover:text-orange-deep hover:underline underline-offset-4"
                               >
                                 {f.titre}
                               </Link>
@@ -276,6 +326,7 @@ export default function Sessions() {
                               weekday: 'long',
                               day: 'numeric',
                               month: 'long',
+                              year: 'numeric',
                             })}{' '}
                             · {s.lieu}
                           </p>
@@ -284,7 +335,7 @@ export default function Sessions() {
                           <Badge tone="turquoise">{s.placesRestantes} places</Badge>
                           <Link
                             to={`/contact?formation=${f?.slug ?? s.formationId}&date=${s.date}`}
-                            className="text-sm font-semibold text-orange hover:underline underline-offset-4"
+                            className="text-sm font-semibold text-orange-deep hover:underline underline-offset-4"
                           >
                             Pré-réserver →
                           </Link>
@@ -300,7 +351,7 @@ export default function Sessions() {
 
         {/* ── List view ─────────────────────────────────────────────── */}
         {view === 'liste' && (
-          <div id="view-liste" role="tabpanel" aria-labelledby="tab-liste">
+          <div id="view-liste" role="region" aria-label="Vue liste des sessions">
             {/* Filters */}
             <div className="mb-6 flex flex-wrap gap-4">
               <div className="flex flex-col gap-1.5">
@@ -347,8 +398,9 @@ export default function Sessions() {
               aria-atomic="true"
               className="mb-5 border-b border-ink/20 pb-4 font-grotesk font-extrabold"
             >
-              {liste.length} session{liste.length > 1 ? 's' : ''}
-              <span className="ml-2 text-sm font-normal text-ink/55">sur {sessions.length}</span>
+              {liste.length} session{liste.length === 1 ? '' : 's'}
+              {' '}
+              <span className="ml-2 text-sm font-normal text-ink/60">sur {sessions.length}</span>
             </p>
 
             {/* Empty state */}
@@ -365,7 +417,7 @@ export default function Sessions() {
                     setFilterTheme('')
                     setFilterLieu('')
                   }}
-                  className="cut-sm mt-7 min-h-11 bg-orange px-5 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5"
+                  className="cut-sm mt-7 min-h-11 bg-orange px-5 py-3 font-semibold text-ink transition-transform hover:-translate-y-0.5"
                 >
                   Réinitialiser
                 </button>
@@ -384,7 +436,7 @@ export default function Sessions() {
                           {f ? (
                             <Link
                               to={`/formations/${f.slug}`}
-                              className="hover:text-orange hover:underline underline-offset-4"
+                              className="hover:text-orange-deep hover:underline underline-offset-4"
                             >
                               {f.titre}
                             </Link>
@@ -406,7 +458,7 @@ export default function Sessions() {
                         <Badge tone="turquoise">{s.placesRestantes} places</Badge>
                         <Link
                           to={`/contact?formation=${f?.slug ?? s.formationId}&date=${s.date}`}
-                          className="text-sm font-semibold text-orange hover:underline underline-offset-4"
+                          className="text-sm font-semibold text-orange-deep hover:underline underline-offset-4"
                         >
                           Pré-réserver →
                         </Link>

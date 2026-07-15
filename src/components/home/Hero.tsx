@@ -55,8 +55,8 @@ export function Hero() {
             </span>
           </h1>
           <p className="hero-fade mt-8 max-w-xl text-lg leading-relaxed text-ink/75">
-            Des formations sécurité au travail claires, conformes et énergisantes — pour les
-            entreprises comme pour les particuliers, partout en France.
+            Des formations sécurité au travail conçues selon les référentiels applicables, avec
+            une pédagogie claire et concrète — pour les entreprises comme pour les particuliers.
           </p>
           <div className="hero-fade mt-8 flex flex-wrap items-center gap-4">
             <Button href="/formations" variant="orange">
@@ -72,6 +72,9 @@ export function Hero() {
           <img
             src={assetUrl('images/formation-extincteur.webp')}
             alt="Stagiaire éteignant un feu réel avec un extincteur lors d'un exercice"
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="cut h-[clamp(430px,58vh,560px)] w-full border border-ink/25 object-cover"
           />
           <figcaption className="absolute bottom-4 left-4">

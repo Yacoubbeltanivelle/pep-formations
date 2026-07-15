@@ -29,6 +29,19 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const TEL_RE = /^(?:\+33|0)\s*[1-9](?:[\s.-]*\d{2}){4}$/
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
+function isValidIsoDate(value: string): boolean {
+  if (!ISO_DATE_RE.test(value)) return false
+
+  const [year, month, day] = value.split('-').map(Number)
+  const date = new Date(Date.UTC(year, month - 1, day))
+
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  )
+}
+
 const errorLabels: Record<string, string> = {
   nom: 'Nom complet',
   email: 'Email',
@@ -46,7 +59,7 @@ export default function Contact() {
   const requestedDate = params.get('date') ?? ''
   const prefilledFormation = formations.find((formation) => formation.slug === requestedSlug)
   const prefillSlug = prefilledFormation?.slug ?? ''
-  const prefillDate = ISO_DATE_RE.test(requestedDate) ? requestedDate : ''
+  const prefillDate = isValidIsoDate(requestedDate) ? requestedDate : ''
 
   const [cible, setCible] = useState<Cible>('B2B')
   const [sent, setSent] = useState(false)
@@ -64,6 +77,18 @@ export default function Contact() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const errorSummaryRef = useRef<HTMLDivElement>(null)
   const successTitleRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    setForm((current) => {
+      if (current.formation === prefillSlug && current.date === prefillDate) return current
+
+      return {
+        ...current,
+        formation: prefillSlug,
+        date: prefillDate,
+      }
+    })
+  }, [prefillDate, prefillSlug])
 
   useEffect(() => {
     if (!sent) return
@@ -128,6 +153,7 @@ export default function Contact() {
   }
 
   const textFieldProps = (id: keyof FormState) => ({
+    name: id,
     value: String(form[id]),
     onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
       updateField(id, event.target.value),
@@ -156,6 +182,7 @@ export default function Contact() {
           <h1
             ref={successTitleRef}
             tabIndex={-1}
+            aria-label="Demande enregistrée."
             className="display text-section title-signal mx-auto mt-5 w-fit text-left focus:outline-none"
           >
             Demande
@@ -186,7 +213,10 @@ export default function Contact() {
       <section className="aurora-solaire relative isolate overflow-hidden border-b border-ink/20">
         <div className="mx-auto w-[min(100%-3rem,1400px)] py-14 sm:py-16 lg:py-20">
           <Kicker>Contact & devis</Kicker>
-          <h1 className="display title-signal mt-5 text-section">
+          <h1
+            aria-label="Parlons de votre besoin."
+            className="display title-signal mt-5 text-section"
+          >
             Parlons de
             <br />
             votre besoin.
@@ -277,9 +307,13 @@ export default function Contact() {
                   <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
                     {errorEntries.map(([key, message]) => (
                       <li key={key}>
-                        <a className="font-semibold underline underline-offset-2" href={`#${key}`}>
+                        <button
+                          type="button"
+                          onClick={() => document.getElementById(key)?.focus()}
+                          className="font-semibold text-orange-deep underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-deep"
+                        >
                           {errorLabels[key] ?? key}
-                        </a>{' '}
+                        </button>{' '}
                         — {message}
                       </li>
                     ))}
@@ -342,7 +376,7 @@ export default function Contact() {
               {cible === 'B2B' && (
                 <div>
                   <label htmlFor="siret" className="font-grotesk text-sm font-extrabold">
-                    N° SIRET <span className="font-sans font-normal text-ink/55">(optionnel)</span>
+                    N° SIRET <span className="font-sans font-normal text-ink/60">(optionnel)</span>
                   </label>
                   <input
                     id="siret"
@@ -358,7 +392,7 @@ export default function Contact() {
               <div>
                 <label htmlFor="formation" className="font-grotesk text-sm font-extrabold">
                   Formation souhaitée{' '}
-                  <span className="font-sans font-normal text-ink/55">(optionnel)</span>
+                  <span className="font-sans font-normal text-ink/60">(optionnel)</span>
                 </label>
                 <select id="formation" {...textFieldProps('formation')}>
                   <option value="">Sélectionner une formation</option>
@@ -372,7 +406,7 @@ export default function Contact() {
 
               <div>
                 <label htmlFor="date" className="font-grotesk text-sm font-extrabold">
-                  Date souhaitée <span className="font-sans font-normal text-ink/55">(optionnel)</span>
+                  Date souhaitée <span className="font-sans font-normal text-ink/60">(optionnel)</span>
                 </label>
                 <input id="date" type="date" {...textFieldProps('date')} />
               </div>
@@ -380,7 +414,7 @@ export default function Contact() {
               <div>
                 <label htmlFor="message" className="font-grotesk text-sm font-extrabold">
                   Message / précisions{' '}
-                  <span className="font-sans font-normal text-ink/55">(optionnel)</span>
+                  <span className="font-sans font-normal text-ink/60">(optionnel)</span>
                 </label>
                 <textarea id="message" rows={5} {...textFieldProps('message')} className={`${inputClassName} resize-y`} />
               </div>
@@ -391,6 +425,7 @@ export default function Contact() {
                     id="consent"
                     type="checkbox"
                     checked={form.consent}
+                    name="consent"
                     onChange={(event) => updateField('consent', event.target.checked)}
                     aria-invalid={errors.consent ? true : undefined}
                     aria-describedby={errors.consent ? 'err-consent consent-help' : 'consent-help'}
@@ -414,12 +449,12 @@ export default function Contact() {
               <div>
                 <button
                   type="submit"
-                  className="group inline-flex min-h-11 cursor-pointer items-center gap-2.5 bg-orange px-6 py-3.5 font-sans text-[0.95rem] font-semibold leading-none text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange cut-sm"
+                  className="group inline-flex min-h-11 cursor-pointer items-center gap-2.5 bg-orange px-6 py-3.5 font-sans text-[0.95rem] font-semibold leading-none text-ink transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange cut-sm"
                 >
                   Enregistrer la demande
                   <span
                     aria-hidden="true"
-                    className="h-2 w-2 rounded-full bg-white transition-[width] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:w-6"
+                    className="h-2 w-2 rounded-full bg-ink transition-[width] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:w-6"
                   />
                 </button>
                 <p className="mt-3 text-xs leading-relaxed text-ink/60">
@@ -438,13 +473,13 @@ export default function Contact() {
                 <span>61 Rue de Lyon, 75012 Paris</span>
                 <a
                   href="tel:+33652831877"
-                  className="inline-flex min-h-11 w-fit items-center font-semibold text-orange underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                  className="inline-flex min-h-11 w-fit items-center font-semibold text-orange-deep underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-deep"
                 >
                   06 52 83 18 77
                 </a>
                 <a
                   href="mailto:contact@pepformation.com"
-                  className="inline-flex min-h-11 w-fit items-center break-all font-semibold text-orange underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                  className="inline-flex min-h-11 w-fit items-center break-all font-semibold text-orange-deep underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-deep"
                 >
                   contact@pepformation.com
                 </a>
@@ -459,6 +494,7 @@ export default function Contact() {
                 src={assetUrl('images/contact-adresse.webp')}
                 alt="Immeuble parisien illustrant l’adresse de contact"
                 loading="lazy"
+                decoding="async"
                 className="h-64 w-full object-cover sm:h-72 lg:h-80"
               />
               <figcaption className="border-t border-ink/15 px-4 py-3 text-xs text-ink/60">

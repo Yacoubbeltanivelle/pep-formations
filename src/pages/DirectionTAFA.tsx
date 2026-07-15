@@ -1,7 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '@/styles/direction-tafa.css'
+import { Seo } from '@/components/Seo'
 import { assetUrl } from '@/utils/assetUrl'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -204,21 +206,40 @@ export default function DirectionTAFA() {
     }
   }
 
+  function focusTitleOptions() {
+    const section = comparisonRef.current
+    if (!section) return
+
+    section.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    })
+    section.focus({ preventScroll: true })
+  }
+
   return (
     <main ref={rootRef} className="tafa-page">
-      <a className="tafa-skip" href="#title-options">
+      <Seo
+        title="Planche de direction TA-FA"
+        description="Planche de référence de la direction artistique TA-FA-M2 de PEP Formations."
+      />
+      <button type="button" className="tafa-skip" onClick={focusTitleOptions}>
         Aller aux propositions
-      </a>
+      </button>
 
       <nav className="tafa-nav tafa-shell" aria-label="Navigation de la planche de direction">
-        <a href="/" className="tafa-brand" aria-label="PEP Formations, accueil">
-          <img src={assetUrl('brand/pep-logo-long.svg')} alt="PEP Formations et Conseils" />
-        </a>
+        <Link to="/" className="tafa-brand" aria-label="PEP Formations, accueil">
+          <img
+            src={assetUrl('brand/pep-logo-long.svg')}
+            alt="PEP Formations et Conseils"
+            decoding="async"
+          />
+        </Link>
         <div className="tafa-nav-links">
-          <a href="/design">Design system initial</a>
-          <a className="tafa-nav-action" href="#title-options">
+          <Link to="/design">Design system initial</Link>
+          <button type="button" className="tafa-nav-action" onClick={focusTitleOptions}>
             Comparer les titres
-          </a>
+          </button>
         </div>
       </nav>
 
@@ -237,10 +258,14 @@ export default function DirectionTAFA() {
             Direction <strong>TA-FA</strong> : Montserrat ExtraBold, angles francs et une seule couleur dans les
             phrases. L’impact vient de la composition.
           </p>
-          <a className="tafa-button tafa-button--primary" href="#title-options">
+          <button
+            type="button"
+            className="tafa-button tafa-button--primary"
+            onClick={focusTitleOptions}
+          >
             Voir les quatre traitements
             <span aria-hidden="true">↘</span>
-          </a>
+          </button>
         </div>
 
         <aside className="tafa-signal-rail" aria-label="Principes de direction">
@@ -261,7 +286,12 @@ export default function DirectionTAFA() {
         </div>
       </div>
 
-      <section id="title-options" ref={comparisonRef} className="tafa-comparison tafa-shell">
+      <section
+        id="title-options"
+        ref={comparisonRef}
+        tabIndex={-1}
+        className="tafa-comparison tafa-shell"
+      >
         <div className="tafa-comparison-layout">
           <div ref={pinRef} className="tafa-pin-copy">
             <h2>QUATRE FAÇONS DE CRÉER L’ACCENT.</h2>
@@ -281,6 +311,7 @@ export default function DirectionTAFA() {
             {treatments.map((treatment) => {
               const isActive = active === treatment.code
               const isSelected = selected === treatment.code
+              const panelId = `tafa-treatment-${treatment.code}`
               return (
                 <article
                   key={treatment.code}
@@ -293,6 +324,7 @@ export default function DirectionTAFA() {
                     type="button"
                     className="tafa-accordion-trigger"
                     aria-expanded={isActive}
+                    aria-controls={panelId}
                     onClick={() => setActive(treatment.code)}
                   >
                     <span className="tafa-treatment-code">{treatment.code}</span>
@@ -302,7 +334,7 @@ export default function DirectionTAFA() {
                     )}
                   </button>
 
-                  <div className="tafa-accordion-content" aria-hidden={!isActive}>
+                  <div id={panelId} className="tafa-accordion-content" hidden={!isActive}>
                     <TreatmentSample code={treatment.code} />
                     <div className="tafa-treatment-copy">
                       <strong>{treatment.principle}</strong>

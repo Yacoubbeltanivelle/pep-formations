@@ -14,7 +14,7 @@ export default function APropos() {
   return (
     <main className="grain min-h-screen bg-creme text-ink">
       <Seo
-        title="À propos — PEP Formations & Conseils"
+        title="À propos"
         description="Découvrez l'organisme de formation PEP Formations et Conseils, son équipe fictive, ses valeurs et sa certification Qualiopi illustrative (maquette de démonstration)."
       />
 
@@ -28,6 +28,7 @@ export default function APropos() {
             <Kicker>À propos</Kicker>
             <h1
               id="apropos-title"
+              aria-label="PEP Formations & Conseils."
               className="display title-signal mt-7 text-[clamp(2.35rem,7vw,5.25rem)] leading-[0.9]"
             >
               PEP Formations
@@ -44,6 +45,8 @@ export default function APropos() {
               src={assetUrl('images/apropos-equipe.webp')}
               alt="L'équipe PEP Formations (illustration fictive)"
               loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="w-full object-cover max-h-80 lg:max-h-none lg:h-72"
             />
           </div>
@@ -148,6 +151,7 @@ export default function APropos() {
                   src={f.photo}
                   alt={f.photoAlt}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -166,7 +170,7 @@ export default function APropos() {
             </article>
           ))}
         </div>
-        <p className="mt-4 text-xs text-ink/40">
+        <p className="mt-4 text-xs text-ink/60">
           Profils et portraits entièrement fictifs — maquette de démonstration.
         </p>
       </section>
@@ -198,7 +202,7 @@ export default function APropos() {
                   Qualiopi pour ses actions de formation, conformément aux exigences du référentiel
                   national qualité.
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-ink/55">
+                <p className="mt-3 text-sm leading-relaxed text-ink/65">
                   La certification Qualiopi est obligatoire pour accéder aux financements publics
                   et mutualisés (OPCO, CPF, Pôle emploi...). Elle atteste de la qualité du
                   processus de formation.
@@ -225,29 +229,29 @@ export default function APropos() {
 
           <div className="mt-12 grid gap-8 sm:grid-cols-3">
             <div className="flex flex-col gap-2">
-              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-orange">
+              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-turquoise">
                 <Counter to={8} />
               </span>
               <p className="font-grotesk font-extrabold text-creme">ans d'expérience</p>
-              <p className="text-sm text-creme/45">(illustratif)</p>
+              <p className="text-sm text-creme/60">(illustratif)</p>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-orange">
+              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-turquoise">
                 <Counter to={4} />
               </span>
               <p className="font-grotesk font-extrabold text-creme">formateurs spécialisés</p>
-              <p className="text-sm text-creme/45">(illustratif)</p>
+              <p className="text-sm text-creme/60">(illustratif)</p>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-orange">
+              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-turquoise">
                 <Counter to={6} />
               </span>
               <p className="font-grotesk font-extrabold text-creme">thématiques couvertes</p>
-              <p className="text-sm text-creme/45">(indicatif)</p>
+              <p className="text-sm text-creme/60">(indicatif)</p>
             </div>
           </div>
 
-          <p className="mt-10 text-sm text-creme/35">
+          <p className="mt-10 text-sm text-creme/60">
             Données fictives — maquette de démonstration.
           </p>
         </div>
@@ -270,13 +274,13 @@ export default function APropos() {
           <address className="not-italic flex flex-col gap-3 text-sm text-ink/70 cut border border-ink/25 bg-ivoire p-6 min-w-[260px]">
             <p className="font-grotesk font-extrabold text-ink mb-1">PEP Formations et Conseils</p>
             <span>61 Rue de Lyon, 75012 Paris</span>
-            <a href="tel:+33652831877" className="text-orange hover:underline">
+            <a href="tel:+33652831877" className="text-orange-deep hover:underline">
               06 52 83 18 77
             </a>
-            <a href="mailto:contact@pepformation.com" className="text-orange hover:underline">
+            <a href="mailto:contact@pepformation.com" className="text-orange-deep hover:underline">
               contact@pepformation.com
             </a>
-            <span className="text-ink/45 text-xs mt-1">SIRET 992 057 174 00011</span>
+            <span className="text-ink/60 text-xs mt-1">SIRET 992 057 174 00011</span>
           </address>
 
           <div className="flex flex-col gap-4 justify-between">

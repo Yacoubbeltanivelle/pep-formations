@@ -14,6 +14,7 @@ export function Temoignage() {
         src={assetUrl('images/portrait-stagiaire.webp')}
         alt=""
         loading="lazy"
+        decoding="async"
         className="cut h-40 w-40 border border-ink/25 object-cover md:h-52 md:w-52"
       />
       <blockquote>
@@ -23,7 +24,7 @@ export function Temoignage() {
         </p>
         <footer className="mt-5 text-sm text-ink/60">
           <strong className="text-ink">Karim B.</strong> — Responsable HSE, secteur logistique
-          <span className="ml-2 text-ink/40">(témoignage illustratif de la maquette)</span>
+          <span className="ml-2 text-ink/60">(témoignage illustratif de la maquette)</span>
         </footer>
       </blockquote>
     </section>

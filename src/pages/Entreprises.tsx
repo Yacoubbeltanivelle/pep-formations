@@ -49,6 +49,7 @@ export default function Entreprises() {
             <Kicker>Entreprises &amp; collectivités</Kicker>
             <h1
               id="entreprises-title"
+              aria-label="Formations sur-mesure pour vos équipes."
               className="display title-signal mt-7 text-[clamp(2.35rem,7vw,5.25rem)] leading-[0.9]"
             >
               Formations
@@ -76,6 +77,8 @@ export default function Entreprises() {
               src={assetUrl('images/entreprises-hero.webp')}
               alt="Équipe en formation sécurité"
               loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="w-full object-cover max-h-80 lg:max-h-none lg:h-72"
             />
           </div>
@@ -246,7 +249,7 @@ export default function Entreprises() {
             </span>
           ))}
         </div>
-        <p className="mt-4 text-xs text-ink/40">(liste illustrative — maquette)</p>
+        <p className="mt-4 text-xs text-ink/60">(liste illustrative — maquette)</p>
       </section>
 
       {/* ── Logos clients fictifs ─────────────────────────────────────── */}
@@ -265,7 +268,7 @@ export default function Entreprises() {
 
           <div
             role="note"
-            className="cut-sm border border-orange/30 bg-orange/5 px-5 py-3 text-sm font-semibold text-orange mt-8"
+            className="cut-sm border border-orange/30 bg-orange/5 px-5 py-3 text-sm font-semibold text-orange-deep mt-8"
           >
             Logos clients illustratifs — entreprises entièrement fictives (maquette de
             démonstration).
@@ -276,7 +279,7 @@ export default function Entreprises() {
               <div
                 key={nom}
                 aria-label={`${nom} (entreprise fictive)`}
-                className="cut border border-ink/15 bg-ivoire px-6 py-4 font-grotesk font-extrabold text-ink/40 text-sm flex items-center justify-center text-center min-h-16"
+                className="cut border border-ink/15 bg-ivoire px-6 py-4 font-grotesk font-extrabold text-ink/60 text-sm flex items-center justify-center text-center min-h-16"
               >
                 {nom}
               </div>
@@ -295,29 +298,29 @@ export default function Entreprises() {
 
           <div className="mt-12 grid gap-8 sm:grid-cols-3">
             <div className="flex flex-col gap-2">
-              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-orange">
+              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-turquoise">
                 <Counter to={1250} suffix="+" />
               </span>
               <p className="font-grotesk font-extrabold text-creme">stagiaires formés</p>
-              <p className="text-sm text-creme/45">(illustratif)</p>
+              <p className="text-sm text-creme/60">(illustratif)</p>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-orange">
+              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-turquoise">
                 <Counter to={95} suffix="%" />
               </span>
               <p className="font-grotesk font-extrabold text-creme">de satisfaction</p>
-              <p className="text-sm text-creme/45">(illustratif)</p>
+              <p className="text-sm text-creme/60">(illustratif)</p>
             </div>
             <div className="flex flex-col gap-2">
-              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-orange">
+              <span className="display text-[clamp(3rem,8vw,5rem)] leading-none text-turquoise">
                 <Counter to={12} />
               </span>
               <p className="font-grotesk font-extrabold text-creme">formations au catalogue</p>
-              <p className="text-sm text-creme/45">(indicatif)</p>
+              <p className="text-sm text-creme/60">(indicatif)</p>
             </div>
           </div>
 
-          <p className="mt-10 text-sm text-creme/35">
+          <p className="mt-10 text-sm text-creme/60">
             Données fictives — maquette de démonstration.
           </p>
         </div>
@@ -347,32 +350,35 @@ export default function Entreprises() {
               </blockquote>
               <figcaption className="border-t border-ink/10 pt-4">
                 <p className="font-grotesk font-extrabold text-sm">{t.nom}</p>
-                <p className="text-xs text-ink/55 mt-0.5">{t.role}</p>
+                <p className="text-xs text-ink/65 mt-0.5">{t.role}</p>
                 {t.entreprise && (
-                  <p className="text-xs text-ink/40 mt-0.5">{t.entreprise}</p>
+                  <p className="text-xs text-ink/60 mt-0.5">{t.entreprise}</p>
                 )}
               </figcaption>
             </figure>
           ))}
         </div>
-        <p className="mt-4 text-xs text-ink/40">(témoignages fictifs — maquette)</p>
+        <p className="mt-4 text-xs text-ink/60">(témoignages fictifs — maquette)</p>
       </section>
 
       {/* ── CTA final ─────────────────────────────────────────────────── */}
       <SectionPanel tone="violet">
         <div className="mx-auto w-[min(100%-3rem,1400px)] py-16 sm:py-24 text-center">
-          <h2 className="display title-signal mx-auto w-fit text-left text-[clamp(2rem,5vw,4rem)] leading-[0.9] text-creme">
+          <h2
+            aria-label="Prêts à former vos équipes ?"
+            className="display title-signal mx-auto w-fit text-left text-[clamp(2rem,5vw,4rem)] leading-[0.9] text-creme"
+          >
             Prêts
             <br />à former
             <br />
             vos équipes ?
           </h2>
           <p className="mt-6 max-w-lg mx-auto font-grotesk text-creme/70">
-            Contactez-nous pour définir ensemble le programme adapté à vos besoins. Réponse sous
-            48h ouvrées (indicatif, maquette).
+            Contactez-nous pour définir ensemble le programme adapté à vos besoins. Délai de
+            réponse visé : 48 h ouvrées (indicatif, maquette).
           </p>
           <div className="mt-8">
-            <Button variant="orange" href="/contact">
+            <Button variant="orange" href="/contact" className="focus-visible:outline-creme">
               Demander un devis →
             </Button>
           </div>

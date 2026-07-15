@@ -33,7 +33,7 @@ function filterButtonClasses(active: boolean) {
     'transition-colors duration-200',
     active
       ? 'border-ink bg-ink text-creme'
-      : 'border-ink/25 bg-creme/40 text-ink hover:border-orange hover:text-orange',
+      : 'border-ink/25 bg-creme/40 text-ink hover:border-orange-deep hover:text-orange-deep',
   ].join(' ')
 }
 
@@ -48,8 +48,11 @@ export default function Catalogue() {
     const normalizedQuery = normalizeText(deferredQuery.trim())
 
     return formations.filter((formation) => {
+      const searchableContent = normalizeText(
+        [formation.titre, formation.theme, formation.accroche].join(' '),
+      )
       const matchesQuery =
-        normalizedQuery.length === 0 || normalizeText(formation.titre).includes(normalizedQuery)
+        normalizedQuery.length === 0 || searchableContent.includes(normalizedQuery)
       const matchesTheme = themes.length === 0 || themes.includes(formation.theme)
       const matchesPublic =
         publics.length === 0 || publics.some((publicCible) => formation.publics.includes(publicCible))
@@ -71,7 +74,7 @@ export default function Catalogue() {
     setModalites([])
   }
 
-  const resultLabel = `${results.length} formation${results.length > 1 ? 's' : ''}`
+  const resultLabel = `${results.length} formation${results.length === 1 ? '' : 's'}`
 
   return (
     <main className="grain min-h-screen bg-creme text-ink">
@@ -107,15 +110,15 @@ export default function Catalogue() {
             <p className="mt-2 font-grotesk text-lg font-extrabold">formations présentées</p>
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-ink/15 pt-5 text-sm">
               <div>
-                <dt className="text-ink/55">Thématiques</dt>
+                <dt className="text-ink/60">Thématiques</dt>
                 <dd className="mt-1 font-grotesk text-xl font-extrabold">{THEMES.length}</dd>
               </div>
               <div>
-                <dt className="text-ink/55">Publics</dt>
+                <dt className="text-ink/60">Publics</dt>
                 <dd className="mt-1 font-grotesk text-xl font-extrabold">B2B · B2C</dd>
               </div>
             </dl>
-            <p className="mt-5 text-xs leading-relaxed text-ink/50">
+            <p className="mt-5 text-xs leading-relaxed text-ink/60">
               Données fictives et illustratives — maquette de démonstration.
             </p>
           </aside>
@@ -133,14 +136,14 @@ export default function Catalogue() {
                 Affiner le catalogue
               </h2>
               <p id="catalogue-search-hint" className="mt-2 text-sm leading-relaxed text-ink/60">
-                Recherchez un intitulé ou combinez plusieurs critères.
+                Recherchez un titre, une thématique ou un mot-clé, puis combinez les critères.
               </p>
 
               <label
                 htmlFor="catalogue-search"
                 className="mt-6 block font-grotesk text-sm font-extrabold"
               >
-                Rechercher par titre
+                Rechercher dans le catalogue
               </label>
               <div className="relative mt-2">
                 <svg
@@ -149,7 +152,7 @@ export default function Catalogue() {
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.8"
-                  className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/45"
+                  className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-ink/60"
                 >
                   <circle cx="11" cy="11" r="6.5" />
                   <path d="m16 16 4 4" />
@@ -163,7 +166,7 @@ export default function Catalogue() {
                   aria-controls="catalogue-results"
                   autoComplete="off"
                   placeholder="Ex. secourisme"
-                  className="cut-sm min-h-12 w-full border border-ink/25 bg-creme px-4 py-3 pl-12 text-base placeholder:text-ink/40 hover:border-ink/45 focus-visible:border-orange"
+                  className="cut-sm min-h-12 w-full border border-ink/25 bg-creme px-4 py-3 pl-12 text-base placeholder:text-ink/60 hover:border-ink/60 focus-visible:border-orange"
                 />
               </div>
             </div>
@@ -247,13 +250,14 @@ export default function Catalogue() {
         <div className="mt-10 flex min-h-12 flex-wrap items-center justify-between gap-4 border-b border-ink/20 pb-5">
           <h2 className="font-grotesk text-lg font-extrabold" aria-live="polite" aria-atomic="true">
             {resultLabel}
-            <span className="ml-2 text-sm font-normal text-ink/55">sur {formations.length}</span>
+            {' '}
+            <span className="ml-2 text-sm font-normal text-ink/60">sur {formations.length}</span>
           </h2>
           <button
             type="button"
             onClick={resetFilters}
             disabled={!hasActiveFilters}
-            className="min-h-11 px-1 text-sm font-semibold text-orange underline-offset-4 transition-colors hover:underline disabled:cursor-not-allowed disabled:text-ink/35 disabled:no-underline"
+            className="min-h-11 px-1 text-sm font-semibold text-orange-deep underline-offset-4 transition-colors hover:underline disabled:cursor-not-allowed disabled:text-ink/35 disabled:no-underline"
           >
             Réinitialiser les filtres
           </button>
@@ -270,7 +274,7 @@ export default function Catalogue() {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="cut-sm mt-7 min-h-11 bg-orange px-5 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5"
+                className="cut-sm mt-7 min-h-11 bg-orange px-5 py-3 font-semibold text-ink transition-transform hover:-translate-y-0.5"
               >
                 Voir toutes les formations
               </button>

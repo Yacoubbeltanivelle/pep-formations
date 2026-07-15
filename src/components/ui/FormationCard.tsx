@@ -19,6 +19,7 @@ export function FormationCard({
           src={formation.image}
           alt={formation.imageAlt}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
       </div>
@@ -35,7 +36,7 @@ export function FormationCard({
           <span className="text-ink/70">⏱ {formation.duree}</span>
           <Link
             to={`/formations/${formation.slug}`}
-            className="font-semibold text-orange hover:underline underline-offset-4"
+            className="font-semibold text-orange-deep hover:underline underline-offset-4"
           >
             Voir la fiche →
           </Link>

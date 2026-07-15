@@ -14,11 +14,13 @@ Direction validée : **TA** (Montserrat ExtraBold, proche du logo) · **FA** (sh
 | `--color-ink` | `#171320` | `bg-ink` `text-ink` `border-ink` | Chapitres sombres, texte, footer |
 | `--color-violet` | `#5B2E91` | `bg-violet` `text-violet` `from-violet` | Identité, sections B2B |
 | `--color-violet-deep` | `#3D1D66` | `to-violet-deep` | Dégradés violets |
-| `--color-orange` | `#EC520B` | `bg-orange` `text-orange` | **ACTION UNIQUEMENT** (CTA, hover, liens d'action) |
+| `--color-orange` | `#EC520B` | `bg-orange` | **ACTION UNIQUEMENT** — fond des CTA, avec texte `ink` |
+| `--color-orange-deep` | `#B73700` | `text-orange-deep` | Liens et libellés d'action sur fond clair (contraste AA) |
 | `--color-peche` | `#FF9D5C` | `bg-peche` `text-peche` | Accents sur fond sombre |
 | `--color-turquoise` | `#2EC4B6` | `bg-turquoise` `text-turquoise` | **Données** (points calendrier, places) |
 
-Règles : jamais l'orange en simple décoration. Sur fond sombre, l'accent est la pêche.
+Règles : jamais l'orange en simple décoration. Un CTA `bg-orange` utilise `text-ink` ; un petit lien
+d'action sur fond clair utilise `text-orange-deep`. Sur fond sombre, l'accent est la pêche.
 Opacités utiles : `border-ink/25`, `text-creme/60`, `bg-white/8`.
 
 ## 2. Typographie

@@ -3,8 +3,12 @@ import type { Session } from './types'
 /** Génère une date ISO à J+n depuis aujourd'hui (sessions mock toujours à venir) */
 function inDays(n: number): string {
   const d = new Date()
+  d.setHours(12, 0, 0, 0)
   d.setDate(d.getDate() + n)
-  return d.toISOString().slice(0, 10)
+  const year = d.getFullYear()
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
 }
 
 export const sessions: Session[] = [

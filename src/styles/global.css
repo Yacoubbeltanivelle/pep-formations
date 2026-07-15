@@ -16,6 +16,7 @@
   --color-violet: #5b2e91;
   --color-violet-deep: #3d1d66;
   --color-orange: #ec520b;
+  --color-orange-deep: #b73700;
   --color-peche: #ff9d5c;
   --color-turquoise: #2ec4b6;
 
@@ -38,12 +39,29 @@ body {
 
 ::selection {
   background: var(--color-orange);
-  color: #fff;
+  color: var(--color-ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--color-orange);
   outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  transform: translateY(-200%);
+  background: var(--color-ink);
+  color: var(--color-creme);
+  font-weight: 700;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-color: var(--color-creme);
 }
 
 /* ===== Titres display (TA) ===== */

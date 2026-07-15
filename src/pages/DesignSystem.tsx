@@ -12,6 +12,7 @@ import {
 } from '@/components/ui'
 import { useReveal } from '@/motion/useReveal'
 import { formations } from '@/data/formations'
+import { Seo } from '@/components/Seo'
 
 const swatches = [
   { name: 'Crème', hex: '#F4EFE7', usage: 'Fond principal', text: '#171320' },
@@ -19,7 +20,7 @@ const swatches = [
   { name: 'Ink', hex: '#171320', usage: 'Chapitres sombres', text: '#F4EFE7' },
   { name: 'Violet', hex: '#5B2E91', usage: 'Identité, B2B', text: '#fff' },
   { name: 'Violet deep', hex: '#3D1D66', usage: 'Dégradés', text: '#fff' },
-  { name: 'Orange', hex: '#EC520B', usage: 'Action uniquement', text: '#fff' },
+  { name: 'Orange', hex: '#EC520B', usage: 'Action uniquement', text: '#171320' },
   { name: 'Pêche', hex: '#FF9D5C', usage: 'Accents sur sombre', text: '#4A2200' },
   { name: 'Turquoise', hex: '#2EC4B6', usage: 'Données actives', text: '#06322E' },
 ]
@@ -65,6 +66,10 @@ export default function DesignSystem() {
 
   return (
     <main className="grain min-h-screen pb-24">
+      <Seo
+        title="Design system PEP Impulse"
+        description="Vitrine des composants et règles visuelles de la maquette PEP Formations."
+      />
       {/* En-tête */}
       <header className="aurora-solaire relative overflow-hidden border-b border-ink/20 px-6 pt-14 pb-12">
         <div className="relative z-10 mx-auto max-w-6xl">
@@ -104,7 +109,7 @@ export default function DesignSystem() {
       <Section title="02 · Typographie">
         <div className="space-y-10">
           <div>
-            <p className="mb-3 text-xs uppercase tracking-widest text-ink/50">
+            <p className="mb-3 text-xs uppercase tracking-widest text-ink/60">
               Hero — Montserrat ExtraBold · monochrome · barre-repère M2
             </p>
             <p className="display text-hero">
@@ -113,13 +118,13 @@ export default function DesignSystem() {
             </p>
           </div>
           <div>
-            <p className="mb-3 text-xs uppercase tracking-widest text-ink/50">
+            <p className="mb-3 text-xs uppercase tracking-widest text-ink/60">
               Titre de section — Montserrat ExtraBold + barre
             </p>
             <p className="display text-section title-signal">La sécurité se prépare.</p>
           </div>
           <div>
-            <p className="mb-3 text-xs uppercase tracking-widest text-ink/50">
+            <p className="mb-3 text-xs uppercase tracking-widest text-ink/60">
               Titraille — Cabinet Grotesk Extrabold
             </p>
             <p className="font-grotesk text-2xl font-extrabold">
@@ -127,7 +132,7 @@ export default function DesignSystem() {
             </p>
           </div>
           <div className="max-w-xl">
-            <p className="mb-3 text-xs uppercase tracking-widest text-ink/50">
+            <p className="mb-3 text-xs uppercase tracking-widest text-ink/60">
               Corps — General Sans · 1rem / 1.6
             </p>
             <p className="leading-relaxed text-ink/80">
@@ -142,9 +147,9 @@ export default function DesignSystem() {
       {/* 3. Boutons */}
       <Section title="03 · Boutons — coin coupé + point qui s'étire">
         <div className="flex flex-wrap items-center gap-4">
-          <Button variant="orange">Demander un devis</Button>
-          <Button variant="ink">Explorer le catalogue</Button>
-          <Button variant="outline">Voir les sessions</Button>
+          <Button href="/contact" variant="orange">Demander un devis</Button>
+          <Button href="/formations" variant="ink">Explorer le catalogue</Button>
+          <Button href="/sessions" variant="outline">Voir les sessions</Button>
         </div>
       </Section>
 
@@ -170,6 +175,7 @@ export default function DesignSystem() {
                 alt={phare.imageAlt}
                 className="h-full w-full object-cover"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="p-7">
@@ -181,7 +187,7 @@ export default function DesignSystem() {
               <p className="mt-2 text-sm leading-relaxed text-ink/70">{phare.accroche}</p>
               <div className="mt-5 flex items-center justify-between border-t border-ink/15 pt-4 text-sm">
                 <span>⏱ {phare.duree}</span>
-                <span className="font-semibold text-orange">Voir la fiche →</span>
+                <span className="font-semibold text-orange-deep">Voir la fiche →</span>
               </div>
             </div>
           </article>
@@ -233,7 +239,7 @@ export default function DesignSystem() {
                 key={d}
                 className={[
                   'flex aspect-square flex-col items-center justify-center gap-0.5',
-                  i === 3 ? 'bg-orange font-semibold text-white' : '',
+                   i === 3 ? 'bg-orange font-semibold text-ink' : '',
                 ].join(' ')}
               >
                 {d}
@@ -241,7 +247,7 @@ export default function DesignSystem() {
                   <i
                     className={[
                       'block h-1.5 w-1.5 rounded-full',
-                      i === 3 ? 'bg-white' : 'bg-turquoise',
+                       i === 3 ? 'bg-ink' : 'bg-turquoise',
                     ].join(' ')}
                   />
                 )}

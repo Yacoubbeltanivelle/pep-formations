@@ -41,7 +41,7 @@ export default function FicheFormation() {
       >
         <ol className="mx-auto flex w-[min(100%-3rem,1400px)] flex-wrap items-center gap-1.5 py-3 text-sm text-ink/60">
           <li>
-            <Link to="/" className="transition-colors hover:text-orange focus-visible:text-orange">
+            <Link to="/" className="transition-colors hover:text-orange-deep focus-visible:text-orange-deep">
               Accueil
             </Link>
           </li>
@@ -49,7 +49,7 @@ export default function FicheFormation() {
           <li>
             <Link
               to="/formations"
-              className="transition-colors hover:text-orange focus-visible:text-orange"
+              className="transition-colors hover:text-orange-deep focus-visible:text-orange-deep"
             >
               Formations
             </Link>
@@ -72,7 +72,9 @@ export default function FicheFormation() {
             <img
               src={formation.image}
               alt={formation.imageAlt}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>
@@ -115,7 +117,7 @@ export default function FicheFormation() {
               </Button>
             </div>
 
-            <p className="mt-4 text-xs text-ink/45">
+            <p className="mt-4 text-xs text-ink/60">
               {formation.tarifIndicatif}
             </p>
           </div>
@@ -181,7 +183,7 @@ export default function FicheFormation() {
               <p className="mt-4 max-w-prose leading-relaxed text-ink/80">
                 {formation.evaluation}
               </p>
-              <p className="mt-2 text-xs text-ink/45">
+              <p className="mt-2 text-xs text-ink/60">
                 (démo / illustratif — données fictives à titre de maquette)
               </p>
             </section>
@@ -252,7 +254,7 @@ export default function FicheFormation() {
               <p className="mt-3 text-sm leading-relaxed text-ink/75">
                 {formation.tarifIndicatif}
               </p>
-              <p className="mt-2 text-xs text-ink/45">
+              <p className="mt-2 text-xs text-ink/60">
                 Prix indicatifs — contactez-nous pour un devis personnalisé.
               </p>
             </section>
@@ -301,7 +303,7 @@ export default function FicheFormation() {
               </p>
               <Link
                 to="/contact"
-                className="mt-5 inline-block font-semibold text-orange underline-offset-4 transition-colors hover:underline"
+                className="mt-5 inline-block font-semibold text-orange-deep underline-offset-4 transition-colors hover:underline"
               >
                 Demandez une date →
               </Link>
@@ -325,7 +327,7 @@ export default function FicheFormation() {
                     </Badge>
                     <Link
                       to={`/contact?formation=${formation.slug}&date=${s.date}`}
-                      className="font-semibold text-orange underline-offset-4 transition-colors hover:underline"
+                      className="font-semibold text-orange-deep underline-offset-4 transition-colors hover:underline"
                       aria-label={`Pré-réserver la session du ${formatDate(s.date)} à ${s.lieu}`}
                     >
                       Pré-réserver →
@@ -335,7 +337,7 @@ export default function FicheFormation() {
               ))}
             </ul>
           )}
-          <p className="mt-5 text-xs text-ink/45">
+          <p className="mt-5 text-xs text-ink/60">
             Sessions et disponibilités fictives — maquette de démonstration.
           </p>
         </div>

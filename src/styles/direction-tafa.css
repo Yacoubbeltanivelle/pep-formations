@@ -31,7 +31,10 @@
   transform: translateY(-180%);
   background: var(--tafa-orange);
   color: var(--tafa-ink);
+  border: 0;
+  font: inherit;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .tafa-skip:focus {
@@ -78,8 +81,13 @@
 
 .tafa-nav-action {
   padding: 0.9rem 1.2rem;
+  border: 0;
   background: var(--tafa-orange);
   color: var(--tafa-ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
 }
 
@@ -377,6 +385,10 @@
   opacity: 0;
   pointer-events: none;
   transition: opacity 240ms ease 80ms;
+}
+
+.tafa-accordion-content[hidden] {
+  display: none !important;
 }
 
 .tafa-accordion-item.is-active .tafa-accordion-content {

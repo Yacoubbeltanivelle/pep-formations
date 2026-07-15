@@ -16,12 +16,12 @@ export function Counter({
   className?: string
 }) {
   const ref = useRef<HTMLSpanElement>(null)
+  const format = (value: number) => Math.round(value).toLocaleString('fr-FR') + suffix
+  const finalValue = format(to)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
-
-    const format = (v: number) => Math.round(v).toLocaleString('fr-FR') + suffix
 
     if (prefersReducedMotion()) {
       el.textContent = format(to)
@@ -46,8 +46,11 @@ export function Counter({
   }, [to, suffix])
 
   return (
-    <span ref={ref} className={className}>
-      0{suffix}
-    </span>
+    <>
+      <span className="sr-only">{finalValue}</span>
+      <span ref={ref} aria-hidden="true" className={className}>
+        0{suffix}
+      </span>
+    </>
   )
 }

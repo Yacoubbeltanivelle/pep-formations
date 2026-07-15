@@ -27,7 +27,7 @@ export function StatsInk() {
           ))}
         </div>
         <PulseLine className="mt-14 w-44 text-orange" />
-        <p className="mt-3 max-w-md text-xs text-creme/40">
+        <p className="mt-3 max-w-md text-xs text-creme/50">
           Chiffres illustratifs de la maquette — remplacés par les données réelles à la mise en ligne.
         </p>
       </div>

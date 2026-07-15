@@ -9,10 +9,27 @@ const moisFr = [
   'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
   'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
 ]
-const joursFr = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
+const joursFr = [
+  { court: 'L', long: 'Lundi' },
+  { court: 'M', long: 'Mardi' },
+  { court: 'M', long: 'Mercredi' },
+  { court: 'J', long: 'Jeudi' },
+  { court: 'V', long: 'Vendredi' },
+  { court: 'S', long: 'Samedi' },
+  { court: 'D', long: 'Dimanche' },
+] as const
 
-function formationTitre(id: string) {
-  return formations.find((f) => f.id === id)?.titre ?? id
+function formationById(id: string) {
+  return formations.find((formation) => formation.id === id)
+}
+
+function formatCalendarDay(year: number, month: number, day: number) {
+  return new Date(year, month, day).toLocaleDateString('fr-FR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 }
 
 export function SessionsTeaser() {
@@ -48,7 +65,12 @@ export function SessionsTeaser() {
   return (
     <section className="mx-auto w-[min(100%-3rem,1400px)] py-20" aria-labelledby="sessions-title">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 id="sessions-title" ref={titleRef} className="display text-section title-signal">
+        <h2
+          id="sessions-title"
+          ref={titleRef}
+          aria-label="Prochaines sessions."
+          className="display text-section title-signal"
+        >
           Prochaines
           <br />
           sessions.
@@ -65,9 +87,11 @@ export function SessionsTeaser() {
             {moisFr[month]} {year}
           </p>
           <div className="mt-5 grid grid-cols-7 gap-1.5 text-center">
-            {joursFr.map((j, i) => (
-              <span key={i} className="pb-1 text-[0.65rem] font-semibold uppercase text-ink/40">
-                {j}
+            {joursFr.map(({ court, long }) => (
+              <span key={long} className="pb-1 text-[0.65rem] font-semibold uppercase text-ink/60">
+                <abbr title={long} aria-label={long} className="no-underline">
+                  {court}
+                </abbr>
               </span>
             ))}
             {Array.from({ length: offset }).map((_, i) => (
@@ -78,22 +102,24 @@ export function SessionsTeaser() {
               const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
               const has = sessionsByDay.has(iso)
               const isSelected = selected === iso
+              const dateLabel = formatCalendarDay(year, month, day)
+              const sessionCount = sessionsByDay.get(iso)?.length ?? 0
               return (
                 <button
                   key={iso}
                   type="button"
                   disabled={!has}
                   onClick={() => setSelected(iso)}
-                  aria-pressed={isSelected}
+                  aria-pressed={has ? isSelected : undefined}
                   aria-label={
                     has
-                      ? `${day} ${moisFr[month]} — ${sessionsByDay.get(iso)!.length} session(s)`
-                      : `${day} ${moisFr[month]} — aucune session`
+                      ? `${dateLabel} — ${sessionCount} session${sessionCount > 1 ? 's' : ''} ouverte${sessionCount > 1 ? 's' : ''}`
+                      : `${dateLabel} — aucune session`
                   }
                   className={[
                     'flex aspect-square flex-col items-center justify-center gap-0.5 text-sm',
                     isSelected
-                      ? 'bg-orange font-semibold text-white'
+                      ? 'bg-orange font-semibold text-ink'
                       : has
                         ? 'cursor-pointer font-medium hover:bg-ink/5'
                         : 'text-ink/35',
@@ -105,7 +131,7 @@ export function SessionsTeaser() {
                       aria-hidden="true"
                       className={[
                         'block h-1.5 w-1.5 rounded-full',
-                        isSelected ? 'bg-white' : 'bg-turquoise',
+                        isSelected ? 'bg-ink' : 'bg-turquoise',
                       ].join(' ')}
                     />
                   )}
@@ -126,33 +152,39 @@ export function SessionsTeaser() {
             </p>
           ) : (
             <ul className="space-y-4">
-              {selectedSessions.map((s) => (
-                <li
-                  key={s.id}
-                  className="cut-sm flex flex-wrap items-center justify-between gap-4 border border-ink/25 bg-ivoire p-5"
-                >
-                  <div>
-                    <p className="font-grotesk font-extrabold">{formationTitre(s.formationId)}</p>
-                    <p className="mt-1 text-sm text-ink/65">
-                      {new Date(s.date + 'T00:00:00').toLocaleDateString('fr-FR', {
-                        weekday: 'long',
-                        day: 'numeric',
-                        month: 'long',
-                      })}{' '}
-                      · {s.lieu}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <Badge tone="turquoise">{s.placesRestantes} places</Badge>
-                    <Link
-                      to="/contact"
-                      className="text-sm font-semibold text-orange hover:underline underline-offset-4"
-                    >
-                      Pré-réserver →
-                    </Link>
-                  </div>
-                </li>
-              ))}
+              {selectedSessions.map((s) => {
+                const formation = formationById(s.formationId)
+                return (
+                  <li
+                    key={s.id}
+                    className="cut-sm flex flex-wrap items-center justify-between gap-4 border border-ink/25 bg-ivoire p-5"
+                  >
+                    <div>
+                      <p className="font-grotesk font-extrabold">
+                        {formation?.titre ?? s.formationId}
+                      </p>
+                      <p className="mt-1 text-sm text-ink/65">
+                        {new Date(s.date + 'T00:00:00').toLocaleDateString('fr-FR', {
+                          weekday: 'long',
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                        })}{' '}
+                        · {s.lieu}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <Badge tone="turquoise">{s.placesRestantes} places</Badge>
+                      <Link
+                        to={`/contact?formation=${formation?.slug ?? s.formationId}&date=${s.date}`}
+                        className="text-sm font-semibold text-orange-deep hover:underline underline-offset-4"
+                      >
+                        Pré-réserver →
+                      </Link>
+                    </div>
+                  </li>
+                )
+              })}
             </ul>
           )}
         </div>

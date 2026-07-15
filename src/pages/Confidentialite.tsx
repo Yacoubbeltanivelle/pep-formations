@@ -3,18 +3,23 @@ import { Seo } from '@/components/Seo'
 export default function Confidentialite() {
   return (
     <main className="grain min-h-screen bg-creme text-ink">
-      <Seo title="Politique de confidentialité" />
+      <Seo
+        title="Politique de confidentialité"
+        description="Politique de confidentialité de la maquette PEP Formations : aucune donnée, aucun cookie et aucun suivi ne sont réellement collectés."
+      />
       <div className="mx-auto w-[min(100%-3rem,1400px)] max-w-prose py-16">
         {/* Maquette banner */}
         <div
           role="note"
-          className="cut-sm border border-orange/40 bg-orange/5 px-5 py-3 text-sm font-semibold text-orange mb-10"
+          className="cut-sm border border-orange/40 bg-orange/5 px-5 py-3 text-sm font-semibold text-orange-deep mb-10"
         >
           Contenu type — maquette de démonstration. Cette politique de confidentialité ne
           constitue pas un document officiel.
         </div>
 
-        <h1 className="display title-signal text-4xl">Politique de confidentialité.</h1>
+        <h1 className="display title-signal max-w-full text-[clamp(1.65rem,8vw,2.25rem)] leading-none [overflow-wrap:anywhere]">
+          Politique de confidentialité.
+        </h1>
 
         <section aria-labelledby="rgpd-responsable">
           <h2 id="rgpd-responsable" className="font-grotesk font-extrabold text-xl mt-10 mb-3">
@@ -57,7 +62,7 @@ export default function Confidentialite() {
             Dans un contexte réel, vous disposeriez des droits d'accès, de rectification, de
             suppression et de portabilité de vos données, ainsi que du droit d'opposition et de
             limitation du traitement. Pour exercer ces droits, le contact serait :{' '}
-            <a href="mailto:contact@pepformation.com" className="text-orange hover:underline">
+            <a href="mailto:contact@pepformation.com" className="text-orange-deep hover:underline">
               contact@pepformation.com
             </a>
           </p>
@@ -74,7 +79,7 @@ export default function Confidentialite() {
           </p>
         </section>
 
-        <div className="mt-16 border-t border-ink/15 pt-6 text-xs text-ink/40">
+        <div className="mt-16 border-t border-ink/15 pt-6 text-xs text-ink/60">
           Page générée dans le cadre d'une maquette de démonstration navigable — aucune valeur
           juridique.
         </div>

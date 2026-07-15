@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 
 const SITE_NAME = 'PEP Formations et Conseils'
 
@@ -8,7 +8,7 @@ interface SeoProps {
 }
 
 export function Seo({ title, description }: SeoProps) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const previousTitle = document.title
     const existingDescription = document.querySelector<HTMLMetaElement>(
       'meta[name="description"]',

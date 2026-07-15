@@ -4,13 +4,14 @@ import { Link } from 'react-router-dom'
 type ButtonVariant = 'orange' | 'ink' | 'outline'
 
 const variantClasses: Record<ButtonVariant, string> = {
-  orange: 'bg-orange text-white cut-sm',
+  orange:
+    'bg-orange text-ink cut-sm focus-visible:outline-2 focus-visible:outline-offset-2',
   ink: 'bg-ink text-creme cut-sm',
   outline: 'bg-transparent border border-current text-inherit',
 }
 
 const dotClasses: Record<ButtonVariant, string> = {
-  orange: 'bg-white',
+  orange: 'bg-ink',
   ink: 'bg-orange',
   outline: 'bg-orange',
 }

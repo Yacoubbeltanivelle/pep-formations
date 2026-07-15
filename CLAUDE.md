@@ -31,7 +31,8 @@ Commandes : `npm run dev` · `npm run build` (doit toujours passer, TS strict) �
 - **FA « sharp editorial »** — angles francs, **le radius est une exception** (uniquement points de calendrier
   et point des boutons). Signature = **coin coupé** (`.cut` / `.cut-sm`). Relief par bordures 1px, pas d'ombres.
 - **C1 « solaire »** — fond crème + grain film statique + aurora douce.
-- **Orange = ACTION uniquement** (CTA, hover, liens d'action). **Turquoise = données** (calendrier, places).
+- **Orange = ACTION uniquement** : `bg-orange` + `text-ink` pour les CTA ; `text-orange-deep` pour les
+  petits liens sur fond clair (contraste AA). **Turquoise = données** (calendrier, places).
 
 Détails complets, tokens et exemples : [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
 

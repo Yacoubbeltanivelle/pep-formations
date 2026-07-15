@@ -38,11 +38,11 @@ export function Footer() {
             contact@pepformation.com
           </a>
           <br />
-          <span className="text-creme/45">SIRET 992 057 174 00011</span>
+          <span className="text-creme/50">SIRET 992 057 174 00011</span>
         </address>
       </div>
       <div className="border-t border-creme/10">
-        <p className="mx-auto w-[min(100%-3rem,1400px)] py-4 text-xs text-creme/40">
+        <p className="mx-auto w-[min(100%-3rem,1400px)] py-4 text-xs text-creme/50">
           © {new Date().getFullYear()} PEP Formations — Maquette de démonstration (V0).
         </p>
       </div>

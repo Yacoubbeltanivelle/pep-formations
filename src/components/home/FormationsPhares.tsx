@@ -9,7 +9,12 @@ export function FormationsPhares() {
   return (
     <section className="mx-auto w-[min(100%-3rem,1400px)] py-20" aria-labelledby="phares-title">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <h2 id="phares-title" ref={titleRef} className="display text-section title-signal">
+        <h2
+          id="phares-title"
+          ref={titleRef}
+          aria-label="Les formations les plus demandées."
+          className="display text-section title-signal"
+        >
           Les formations
           <br />
           les plus demandées.

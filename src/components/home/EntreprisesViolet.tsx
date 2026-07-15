@@ -20,14 +20,17 @@ export function EntreprisesViolet() {
       >
         <div>
           <Kicker dark>Entreprises — Intra & Inter</Kicker>
-          <h2 className="display text-section mt-6 border-l-[10px] border-current pl-5">
+          <h2
+            aria-label="Vos équipes, formées chez vous."
+            className="display text-section mt-6 border-l-[10px] border-current pl-5"
+          >
             Vos équipes,
             <br />
             formées chez vous.
           </h2>
           <p className="mt-6 max-w-lg leading-relaxed text-white/80">
             Nous intervenons dans vos locaux partout en France, ou en sessions inter-entreprises
-            près de chez vous. Un interlocuteur unique, un devis sous 24-48h.
+            près de chez vous. Délai de réponse visé : 24 à 48 h ouvrées (indicatif).
           </p>
           <ul className="mt-8 space-y-3">
             {livrables.map((l) => (
@@ -38,7 +41,7 @@ export function EntreprisesViolet() {
             ))}
           </ul>
           <div className="mt-9">
-            <Button href="/contact" variant="orange">
+            <Button href="/contact" variant="orange" className="focus-visible:outline-creme">
               Demander un devis entreprise
             </Button>
           </div>
@@ -49,6 +52,7 @@ export function EntreprisesViolet() {
             src={assetUrl('images/salle-formation.webp')}
             alt="Formateur animant une session devant des stagiaires adultes"
             loading="lazy"
+            decoding="async"
             className="cut w-full border border-white/25 object-cover"
           />
           <GlassCard dark className="mt-5 max-w-sm">

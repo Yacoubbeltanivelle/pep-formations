@@ -12,7 +12,7 @@ const links = [
 
 const ctaClasses = [
   'cut-sm group inline-flex items-center gap-2.5 bg-orange px-5 py-3',
-  'font-sans text-[0.8rem] font-semibold leading-none text-white',
+  'font-sans text-[0.8rem] font-semibold leading-none text-ink',
   'transition-transform duration-300 hover:-translate-y-0.5',
 ].join(' ')
 
@@ -22,7 +22,7 @@ function DevisLink({ onClick }: { onClick?: () => void }) {
       Demander un devis
       <span
         aria-hidden="true"
-        className="h-2 w-2 rounded-full bg-white transition-[width] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:w-6"
+        className="h-2 w-2 rounded-full bg-ink transition-[width] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:w-6"
       />
     </Link>
   )
@@ -61,13 +61,14 @@ export function Nav() {
   return (
     <nav
       aria-label="Navigation principale"
-      className="sticky top-0 z-50 border-b border-ink/20 bg-creme/90 backdrop-blur-sm"
+      className="sticky top-0 z-50 border-b border-ink/20 bg-creme"
     >
       <div className="mx-auto flex min-h-20 w-[min(100%-3rem,1400px)] items-center justify-between gap-6">
         <Link to="/" aria-label="PEP Formations — accueil" className="block w-[clamp(160px,16vw,230px)]">
           <img
             src={assetUrl('brand/pep-logo-long.svg')}
             alt="PEP Formations et Conseils"
+            decoding="async"
             className="mix-blend-multiply"
           />
         </Link>
@@ -89,7 +90,7 @@ export function Nav() {
           <DevisLink />
           <Link
             to="/admin"
-            className="normal-case tracking-normal text-ink/45 transition-colors hover:text-ink/75"
+            className="normal-case tracking-normal text-ink/60 transition-colors hover:text-ink"
           >
             Admin · démo
           </Link>
@@ -132,7 +133,7 @@ export function Nav() {
               to={link.to}
               className={({ isActive }) =>
                 `border-b border-ink/10 py-3 text-sm font-semibold uppercase tracking-[0.08em] ${
-                  isActive ? 'text-orange' : 'text-ink'
+                  isActive ? 'text-orange-deep' : 'text-ink'
                 }`
               }
             >
@@ -141,7 +142,7 @@ export function Nav() {
           ))}
           <div className="mt-5 flex flex-wrap items-center justify-between gap-5">
             <DevisLink onClick={() => setOpen(false)} />
-            <Link to="/admin" className="text-xs text-ink/45 transition-colors hover:text-ink/75">
+            <Link to="/admin" className="text-xs text-ink/60 transition-colors hover:text-ink">
               Espace admin (démo)
             </Link>
           </div>

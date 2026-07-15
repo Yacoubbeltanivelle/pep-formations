@@ -1,5 +1,9 @@
 # Site public PEP Formations — Plan d'implémentation (cycle 1/2)
 
+> **Statut au 15 juillet 2026 :** tâches 1 à 18 implémentées. Passe d'audit accessibilité,
+> performance et cohérence en cours de validation visuelle ; aucun nouveau commit/push avant accord utilisateur.
+> Les cases ci-dessous sont conservées comme trace du plan d'exécution d'origine.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Compléter la maquette PEP Formations avec toutes les pages publiques (catalogue filtré, fiche formation dynamique, calendrier multi-mois, formulaire devis B2B/B2C simulé, pages secondaires, 404), un chrome partagé, des images réelles, en préparant le routing GitHub Pages — sans casser l'existant.
@@ -27,7 +31,7 @@ Ces règles s'appliquent à **toutes** les tâches (copiées du spec / `CLAUDE.m
 - **Maquette** : données factices en dur, **aucun backend/CMS/analytics**, formulaires **simulés** (jamais d'envoi réel), mentions « démo / illustratif / maquette » là où un visiteur pourrait croire à une vraie donnée.
 - **Direction TA-FA-M2** : titres `.display` (Montserrat ExtraBold, proche du logo, uppercase, **monochromes** — jamais deux couleurs dans une phrase) + `.title-signal` pour l'accent. Titraille = `font-grotesk`. Corps = défaut (`font-sans`).
 - **Formes FA** : angles francs, **`.cut`/`.cut-sm` + `border border-ink/25`** sur cartes/boutons/images. **Pas de `rounded-*`** (sauf points ronds calendrier/boutons). Relief par bordures 1px, pas d'ombres.
-- **Couleurs sémantiques** : **orange (`text-orange`/`bg-orange`) = ACTION uniquement** (CTA, hover, liens d'action). **turquoise = données** (calendrier, places). violet = identité/B2B. creme = fond, ivoire = surfaces, ink = sombre/texte.
+- **Couleurs sémantiques** : **orange = ACTION uniquement** (`bg-orange text-ink` pour les CTA, `text-orange-deep` pour les petits liens sur fond clair). **turquoise = données** (calendrier, places). violet = identité/B2B. creme = fond, ivoire = surfaces, ink = sombre/texte.
 - **Réutiliser** les primitives `@/components/ui` et les tokens — ne pas réinventer le design system.
 - **Motion** : `useReveal` pour les apparitions ; **toujours** fallback `prefers-reduced-motion` via `prefersReducedMotion()` (`@/motion/LenisProvider`).
 - **A11y AA** : landmarks, `aria-label`, focus visible, navigation clavier (calendrier/filtres/accordéon/burger/onglets), contrastes, `alt` partout, `aria-live` sur zones dynamiques.
