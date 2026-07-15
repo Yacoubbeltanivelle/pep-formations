@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import { LenisProvider } from '@/motion/LenisProvider'
 import Home from '@/pages/Home'
+import Catalogue from '@/pages/Catalogue'
 import DesignSystem from '@/pages/DesignSystem'
 import DirectionTAFA from '@/pages/DirectionTAFA'
 import NotFound from '@/pages/NotFound'
@@ -12,6 +13,7 @@ export default function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
+          <Route path="/formations" element={<Catalogue />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="/design" element={<DesignSystem />} />
