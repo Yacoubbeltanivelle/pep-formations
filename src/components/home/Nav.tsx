@@ -66,8 +66,10 @@ export function Nav() {
       <div className="mx-auto flex min-h-20 w-[min(100%-3rem,1400px)] items-center justify-between gap-6">
         <Link to="/" aria-label="PEP Formations — accueil" className="block w-[clamp(160px,16vw,230px)]">
           <img
-            src={assetUrl('brand/pep-logo-long.svg')}
+            src={assetUrl('brand/pep-logo-long.webp')}
             alt="PEP Formations et Conseils"
+            width={1018}
+            height={145}
             decoding="async"
             className="mix-blend-multiply"
           />

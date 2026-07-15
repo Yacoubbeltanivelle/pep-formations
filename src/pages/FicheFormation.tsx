@@ -6,7 +6,10 @@ import { sessions } from '@/data/sessions'
 import NotFound from './NotFound'
 
 function formatDate(isoDate: string): string {
-  return new Date(isoDate).toLocaleDateString('fr-FR', {
+  const [year, month, day] = isoDate.split('-').map(Number)
+  const localDateAtNoon = new Date(year, month - 1, day, 12)
+
+  return localDateAtNoon.toLocaleDateString('fr-FR', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
@@ -68,10 +71,12 @@ export default function FicheFormation() {
       >
         <div className="relative z-10 mx-auto grid w-[min(100%-3rem,1400px)] gap-10 py-14 sm:py-18 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-20">
           {/* Image */}
-          <div className="cut overflow-hidden border border-ink/25 max-h-[420px]">
+          <div className="cut aspect-[16/10] max-h-[420px] overflow-hidden border border-ink/25">
             <img
               src={formation.image}
               alt={formation.imageAlt}
+              width={1600}
+              height={1000}
               loading="eager"
               fetchPriority="high"
               decoding="async"

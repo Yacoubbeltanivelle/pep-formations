@@ -222,6 +222,7 @@ export default function DirectionTAFA() {
       <Seo
         title="Planche de direction TA-FA"
         description="Planche de référence de la direction artistique TA-FA-M2 de PEP Formations."
+        noIndex
       />
       <button type="button" className="tafa-skip" onClick={focusTitleOptions}>
         Aller aux propositions

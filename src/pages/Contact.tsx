@@ -183,7 +183,7 @@ export default function Contact() {
             ref={successTitleRef}
             tabIndex={-1}
             aria-label="Demande enregistrée."
-            className="display text-section title-signal mx-auto mt-5 w-fit text-left focus:outline-none"
+            className="display text-section title-signal mx-auto mt-5 w-fit text-left focus:outline-2 focus:outline-offset-4 focus:outline-violet"
           >
             Demande
             <br />

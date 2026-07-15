@@ -44,6 +44,8 @@ export default function APropos() {
             <img
               src={assetUrl('images/apropos-equipe.webp')}
               alt="L'équipe PEP Formations (illustration fictive)"
+              width={1600}
+              height={1200}
               loading="eager"
               fetchPriority="high"
               decoding="async"
@@ -150,6 +152,8 @@ export default function APropos() {
                 <img
                   src={f.photo}
                   alt={f.photoAlt}
+                  width={80}
+                  height={80}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover"
@@ -285,8 +289,9 @@ export default function APropos() {
 
           <div className="flex flex-col gap-4 justify-between">
             <p className="text-ink/65 leading-relaxed max-w-sm">
-              Nous sommes disponibles du lundi au vendredi, de 9h à 18h. Pour toute demande de
-              devis ou d'information, utilisez notre formulaire de contact.
+              Pour cette maquette, la plage de disponibilité est indiquée du lundi au vendredi,
+              de 9 h à 18 h (horaires fictifs). Pour toute demande de devis ou d'information,
+              utilisez notre formulaire de contact.
             </p>
             <Button variant="orange" href="/contact">
               Demander un devis

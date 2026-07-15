@@ -76,6 +76,8 @@ export default function Entreprises() {
             <img
               src={assetUrl('images/entreprises-hero.webp')}
               alt="Équipe en formation sécurité"
+              width={1600}
+              height={1065}
               loading="eager"
               fetchPriority="high"
               decoding="async"
@@ -165,7 +167,7 @@ export default function Entreprises() {
                 <span aria-hidden="true" className="mt-1 shrink-0 text-turquoise">
                   →
                 </span>
-                Tarif à la place, idéal pour 1 à 3 salariés
+                Tarif à la place, repère indicatif pour 1 à 3 salariés
               </li>
             </ul>
           </GlassCard>
@@ -206,7 +208,7 @@ export default function Entreprises() {
               {
                 num: '4',
                 titre: 'Suivi & attestation',
-                desc: 'Chaque participant reçoit une attestation de formation. Un bilan vous est transmis.',
+                desc: 'Remise d’une attestation et transmission d’un bilan prévues à titre illustratif (maquette).',
               },
             ].map((step) => (
               <div

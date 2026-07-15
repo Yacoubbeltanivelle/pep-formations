@@ -106,7 +106,7 @@ export default function Catalogue() {
             aria-label="Repères du catalogue"
             className="cut border border-ink/25 bg-ivoire/85 p-6 backdrop-blur-sm sm:p-8"
           >
-            <p className="display text-6xl leading-none text-turquoise">{formations.length}</p>
+            <p className="display text-6xl leading-none text-[#177E74]">{formations.length}</p>
             <p className="mt-2 font-grotesk text-lg font-extrabold">formations présentées</p>
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-ink/15 pt-5 text-sm">
               <div>

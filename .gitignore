@@ -19,3 +19,8 @@ Thumbs.db
 
 # Scratch d'orchestration (Subagent-Driven Development)
 .superpowers/
+
+# Artefacts locaux de revue visuelle
+.playwright-cli/
+.playwright-mcp/
+output/

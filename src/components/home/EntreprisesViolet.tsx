@@ -51,12 +51,16 @@ export function EntreprisesViolet() {
           <img
             src={assetUrl('images/salle-formation.webp')}
             alt="Formateur animant une session devant des stagiaires adultes"
+            width={1600}
+            height={1068}
             loading="lazy"
             decoding="async"
             className="cut w-full border border-white/25 object-cover"
           />
           <GlassCard dark className="mt-5 max-w-sm">
-            <p className="font-grotesk text-lg font-extrabold">Intra dès 4 personnes</p>
+            <p className="font-grotesk text-lg font-extrabold">
+              Intra adapté dès 4 personnes (indicatif)
+            </p>
             <p className="mt-1 text-sm text-white/75">
               Le formateur vient à vous avec le matériel pédagogique complet.
             </p>

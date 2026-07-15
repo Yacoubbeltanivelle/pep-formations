@@ -7,7 +7,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   orange:
     'bg-orange text-ink cut-sm focus-visible:outline-2 focus-visible:outline-offset-2',
   ink: 'bg-ink text-creme cut-sm',
-  outline: 'bg-transparent border border-current text-inherit',
+  outline: 'cut-sm bg-transparent border border-current text-inherit',
 }
 
 const dotClasses: Record<ButtonVariant, string> = {

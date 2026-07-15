@@ -69,6 +69,7 @@ export default function DesignSystem() {
       <Seo
         title="Design system PEP Impulse"
         description="Vitrine des composants et règles visuelles de la maquette PEP Formations."
+        noIndex
       />
       {/* En-tête */}
       <header className="aurora-solaire relative overflow-hidden border-b border-ink/20 px-6 pt-14 pb-12">

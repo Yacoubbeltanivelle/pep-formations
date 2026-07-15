@@ -31,6 +31,7 @@ export default function NotFound() {
       <Seo
         title="Page introuvable (404)"
         description="La page demandée est introuvable. Retrouvez l’accueil, le catalogue des formations ou le formulaire de contact PEP Formations."
+        noIndex
       />
 
       <div className="relative z-10 mx-auto grid w-[min(100%-3rem,1400px)] items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(320px,0.7fr)] lg:gap-20">
