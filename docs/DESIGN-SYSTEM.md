@@ -1,7 +1,7 @@
 # Design System « PEP Impulse » — Référence (TA-FA-M2)
 
 Référence technique complète du design system. Source de vérité des tokens : `src/styles/global.css`.
-Direction validée : **TA** (Tanker) · **FA** (sharp editorial) · **M2** (accent Signal) · **C1** (crème solaire).
+Direction validée : **TA** (Montserrat ExtraBold, proche du logo) · **FA** (sharp editorial) · **M2** (accent Signal) · **C1** (crème solaire).
 
 ---
 
@@ -25,8 +25,8 @@ Opacités utiles : `border-ink/25`, `text-creme/60`, `bg-white/8`.
 
 | Rôle | Police | Classe | Réglages |
 |---|---|---|---|
-| Hero / titres | **Tanker** | `.display` (+ `text-hero`) | uppercase, weight 400, `clamp(2.8rem,9vw,8.5rem)`, lh .88 |
-| Titre de section | **Tanker** | `.display text-section` | `clamp(2rem,4.6vw,3.8rem)`, lh .92 |
+| Hero / titres | **Montserrat ExtraBold** | `.display` (+ `text-hero`) | uppercase, weight 800, `clamp(1.65rem,5vw,4rem)`, lh .90, tracking -.03em |
+| Titre de section | **Montserrat ExtraBold** | `.display text-section` | weight 800, `clamp(1.9rem,4vw,3.25rem)`, lh .94, tracking -.025em |
 | Titraille (sous-titres, noms de formation) | **Cabinet Grotesk** 700/800 | `font-grotesk font-extrabold` | — |
 | Corps, UI | **General Sans** 400/500/600 | `font-sans` (défaut du `body`) | 1rem / 1.6 |
 

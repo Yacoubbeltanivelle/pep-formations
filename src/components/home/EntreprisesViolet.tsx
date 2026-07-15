@@ -1,5 +1,6 @@
 import { SectionPanel, Button, Kicker, GlassCard } from '@/components/ui'
 import { useReveal } from '@/motion/useReveal'
+import { assetUrl } from '@/utils/assetUrl'
 
 const livrables = [
   'Analyse de vos risques et de vos obligations',
@@ -45,7 +46,7 @@ export function EntreprisesViolet() {
 
         <div className="relative">
           <img
-            src="/images/salle-formation.webp"
+            src={assetUrl('images/salle-formation.webp')}
             alt="Formateur animant une session devant des stagiaires adultes"
             loading="lazy"
             className="cut w-full border border-white/25 object-cover"

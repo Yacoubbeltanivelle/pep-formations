@@ -79,7 +79,7 @@ violet `#5B2E91` + violet-deep `#3D1D66` (identité, B2B), **orange `#EC520B` = 
 (CTA, hover, liens d'action), peche `#FF9D5C` (accents sur sombre), turquoise `#2EC4B6` (données/calendrier).
 
 **Typographie** :
-- Titres = **Tanker**, classe `.display` (uppercase, monochrome). **JAMAIS deux couleurs dans une même phrase.**
+- Titres = **Montserrat ExtraBold**, classe `.display` (uppercase, monochrome), proche du lettrage du logo. **JAMAIS deux couleurs dans une même phrase.**
 - Accent M2 « Signal » = classe `.title-signal` (barre-repère verticale à gauche du titre).
 - Titraille secondaire = **Cabinet Grotesk** extrabold (`font-grotesk`).
 - Corps = **General Sans** (`font-sans`). Échelles : `text-hero`, `text-section`.
@@ -146,12 +146,12 @@ toute donnée chiffrée marquée « illustratif / maquette ». Ton clair, sans b
 - **`/a-propos`** : mission, valeurs, **formateurs** (`formateurs.ts` avec photos), certifications/Qualiopi (mention fictive),
   chiffres illustratifs.
 - **`/mentions-legales`** et **`/confidentialite`** : pages texte simples (contenu type, marqué « maquette »).
-- **404** : page dédiée soignée (pas la page « en construction » générique) — Tanker + barre-repère,
+- **404** : page dédiée soignée (pas la page « en construction » générique) — Montserrat ExtraBold + barre-repère,
   illustration/onde, liens de retour. Route `*` dans `App.tsx`.
 
 ### 3.7 — Espace admin FICTIF `/admin` (100 % simulé, aucune vraie auth)
 Sous-arbre de routes avec un **layout admin distinct** (sidebar sombre, sans le grain public), mais **cohérent**
-avec le design system (Tanker, coin coupé, orange = action). Données lues depuis les mocks + état local React
+avec le design system (Montserrat ExtraBold, coin coupé, orange = action). Données lues depuis les mocks + état local React
 (les modifications ne persistent pas — afficher un toast « Modification simulée (maquette) »).
 
 - **`/admin/login`** : écran de connexion factice (n'importe quel identifiant fonctionne, ou bouton « Entrer en démo »).

@@ -1,4 +1,5 @@
 import type { ReactNode, MouseEventHandler } from 'react'
+import { Link } from 'react-router-dom'
 
 type ButtonVariant = 'orange' | 'ink' | 'outline'
 
@@ -54,6 +55,15 @@ export function Button({
   )
 
   if (href) {
+    if (href.startsWith('/')) {
+      return (
+        <Link to={href} className={classes} aria-label={ariaLabel}>
+          {children}
+          {dot}
+        </Link>
+      )
+    }
+
     return (
       <a href={href} className={classes} aria-label={ariaLabel}>
         {children}

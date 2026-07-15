@@ -2,7 +2,7 @@
 
 /*
   Design system « PEP Impulse » — direction TA-FA-M2 (validée client)
-  TA : Tanker display, titres monochromes uppercase
+  TA : Montserrat ExtraBold display, proche du lettrage du logo, titres monochromes uppercase
   FA : sharp editorial — angles francs, coin coupé signature, radius = exception
   M2 : accent « Signal » — barre-repère, jamais deux couleurs dans une phrase
   C1 : crème solaire + grain film + aurora discrète (acquis)
@@ -20,15 +20,15 @@
   --color-turquoise: #2ec4b6;
 
   /* Typographie */
-  --font-display: 'Tanker', 'Cabinet Grotesk', sans-serif;
+  --font-display: 'Montserrat', 'Cabinet Grotesk', sans-serif;
   --font-grotesk: 'Cabinet Grotesk', sans-serif;
   --font-sans: 'General Sans', sans-serif;
-  --text-hero: clamp(2.8rem, 9vw, 8.5rem);
-  --text-hero--line-height: 0.88;
-  --text-hero--letter-spacing: 0.005em;
-  --text-section: clamp(2rem, 4.6vw, 3.8rem);
-  --text-section--line-height: 0.92;
-  --text-section--letter-spacing: 0.01em;
+  --text-hero: clamp(1.65rem, 5vw, 4rem);
+  --text-hero--line-height: 0.9;
+  --text-hero--letter-spacing: -0.03em;
+  --text-section: clamp(1.9rem, 4vw, 3.25rem);
+  --text-section--line-height: 0.94;
+  --text-section--letter-spacing: -0.025em;
 }
 
 /* ===== Base ===== */
@@ -49,7 +49,8 @@ body {
 /* ===== Titres display (TA) ===== */
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 

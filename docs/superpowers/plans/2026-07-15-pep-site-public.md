@@ -25,7 +25,7 @@ Ce projet est une **maquette visuelle sans framework de test**. Chaque tâche se
 Ces règles s'appliquent à **toutes** les tâches (copiées du spec / `CLAUDE.md` / `DESIGN-SYSTEM.md`) :
 
 - **Maquette** : données factices en dur, **aucun backend/CMS/analytics**, formulaires **simulés** (jamais d'envoi réel), mentions « démo / illustratif / maquette » là où un visiteur pourrait croire à une vraie donnée.
-- **Direction TA-FA-M2** : titres `.display` (Tanker, uppercase, **monochromes** — jamais deux couleurs dans une phrase) + `.title-signal` pour l'accent. Titraille = `font-grotesk`. Corps = défaut (`font-sans`).
+- **Direction TA-FA-M2** : titres `.display` (Montserrat ExtraBold, proche du logo, uppercase, **monochromes** — jamais deux couleurs dans une phrase) + `.title-signal` pour l'accent. Titraille = `font-grotesk`. Corps = défaut (`font-sans`).
 - **Formes FA** : angles francs, **`.cut`/`.cut-sm` + `border border-ink/25`** sur cartes/boutons/images. **Pas de `rounded-*`** (sauf points ronds calendrier/boutons). Relief par bordures 1px, pas d'ombres.
 - **Couleurs sémantiques** : **orange (`text-orange`/`bg-orange`) = ACTION uniquement** (CTA, hover, liens d'action). **turquoise = données** (calendrier, places). violet = identité/B2B. creme = fond, ivoire = surfaces, ink = sombre/texte.
 - **Réutiliser** les primitives `@/components/ui` et les tokens — ne pas réinventer le design system.

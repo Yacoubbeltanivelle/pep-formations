@@ -74,7 +74,7 @@ export default function DesignSystem() {
             <span className="title-signal mt-3 block">PEP Impulse</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink/70">
-            Direction validée <strong>TA-FA-M2</strong> — Tanker, angles francs, titres
+            Direction validée <strong>TA-FA-M2</strong> — Montserrat ExtraBold, angles francs, titres
             monochromes à barre-repère, coin coupé signature, crème solaire + grain.
           </p>
         </div>
@@ -105,7 +105,7 @@ export default function DesignSystem() {
         <div className="space-y-10">
           <div>
             <p className="mb-3 text-xs uppercase tracking-widest text-ink/50">
-              Hero — Tanker · monochrome · barre-repère M2
+              Hero — Montserrat ExtraBold · monochrome · barre-repère M2
             </p>
             <p className="display text-hero">
               Former des réflexes.
@@ -114,7 +114,7 @@ export default function DesignSystem() {
           </div>
           <div>
             <p className="mb-3 text-xs uppercase tracking-widest text-ink/50">
-              Titre de section — Tanker + barre
+              Titre de section — Montserrat ExtraBold + barre
             </p>
             <p className="display text-section title-signal">La sécurité se prépare.</p>
           </div>
