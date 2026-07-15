@@ -4,6 +4,7 @@ import { LenisProvider } from '@/motion/LenisProvider'
 import Home from '@/pages/Home'
 import Catalogue from '@/pages/Catalogue'
 import FicheFormation from '@/pages/FicheFormation'
+import Sessions from '@/pages/Sessions'
 import DesignSystem from '@/pages/DesignSystem'
 import DirectionTAFA from '@/pages/DirectionTAFA'
 import NotFound from '@/pages/NotFound'
@@ -16,6 +17,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/formations" element={<Catalogue />} />
           <Route path="/formations/:slug" element={<FicheFormation />} />
+          <Route path="/sessions" element={<Sessions />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="/design" element={<DesignSystem />} />
