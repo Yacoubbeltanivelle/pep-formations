@@ -3,8 +3,11 @@ import { Link } from 'react-router-dom'
 const navLinks = [
   { to: '/formations', label: 'Formations' },
   { to: '/sessions', label: 'Sessions' },
+  { to: '/entreprises', label: 'Entreprises' },
+  { to: '/a-propos', label: 'À propos' },
   { to: '/contact', label: 'Contact & devis' },
-  { to: '/design', label: 'Design system' },
+  { to: '/mentions-legales', label: 'Mentions légales' },
+  { to: '/confidentialite', label: 'Confidentialité' },
 ]
 
 export function Footer() {
