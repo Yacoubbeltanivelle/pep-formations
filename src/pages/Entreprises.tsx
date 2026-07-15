@@ -7,6 +7,7 @@ import {
   SectionPanel,
 } from '@/components/ui'
 import { temoignages } from '@/data/temoignages'
+import { assetUrl } from '@/utils/assetUrl'
 
 const SECTEURS = [
   'BTP',
@@ -72,7 +73,7 @@ export default function Entreprises() {
 
           <div className="cut overflow-hidden border border-ink/20">
             <img
-              src="/images/entreprises-hero.webp"
+              src={assetUrl('images/entreprises-hero.webp')}
               alt="Équipe en formation sécurité"
               loading="eager"
               className="w-full object-cover max-h-80 lg:max-h-none lg:h-72"

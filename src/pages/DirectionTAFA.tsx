@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import '@/styles/direction-tafa.css'
+import { assetUrl } from '@/utils/assetUrl'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -211,7 +212,7 @@ export default function DirectionTAFA() {
 
       <nav className="tafa-nav tafa-shell" aria-label="Navigation de la planche de direction">
         <a href="/" className="tafa-brand" aria-label="PEP Formations, accueil">
-          <img src="/brand/pep-logo-long.svg" alt="PEP Formations et Conseils" />
+          <img src={assetUrl('brand/pep-logo-long.svg')} alt="PEP Formations et Conseils" />
         </a>
         <div className="tafa-nav-links">
           <a href="/design">Design system initial</a>

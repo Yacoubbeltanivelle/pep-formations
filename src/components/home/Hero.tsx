@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { Button, Kicker, Badge } from '@/components/ui'
 import { prefersReducedMotion } from '@/motion/LenisProvider'
+import { assetUrl } from '@/utils/assetUrl'
 
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null)
@@ -69,7 +70,7 @@ export function Hero() {
 
         <figure className="hero-visual relative hidden lg:block">
           <img
-            src="/images/formation-extincteur.webp"
+            src={assetUrl('images/formation-extincteur.webp')}
             alt="Stagiaire éteignant un feu réel avec un extincteur lors d'un exercice"
             className="cut h-[clamp(430px,58vh,560px)] w-full border border-ink/25 object-cover"
           />

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { assetUrl } from '@/utils/assetUrl'
 
 const links = [
   { to: '/formations', label: 'Formations' },
@@ -65,7 +66,7 @@ export function Nav() {
       <div className="mx-auto flex min-h-20 w-[min(100%-3rem,1400px)] items-center justify-between gap-6">
         <Link to="/" aria-label="PEP Formations — accueil" className="block w-[clamp(160px,16vw,230px)]">
           <img
-            src="/brand/pep-logo-long.svg"
+            src={assetUrl('brand/pep-logo-long.svg')}
             alt="PEP Formations et Conseils"
             className="mix-blend-multiply"
           />

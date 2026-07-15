@@ -8,6 +8,7 @@ import {
   SectionPanel,
 } from '@/components/ui'
 import { formateurs } from '@/data/formateurs'
+import { assetUrl } from '@/utils/assetUrl'
 
 export default function APropos() {
   return (
@@ -40,7 +41,7 @@ export default function APropos() {
 
           <div className="cut overflow-hidden border border-ink/20">
             <img
-              src="/images/apropos-equipe.webp"
+              src={assetUrl('images/apropos-equipe.webp')}
               alt="L'équipe PEP Formations (illustration fictive)"
               loading="eager"
               className="w-full object-cover max-h-80 lg:max-h-none lg:h-72"

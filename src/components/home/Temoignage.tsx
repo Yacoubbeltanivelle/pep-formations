@@ -1,4 +1,5 @@
 import { useReveal } from '@/motion/useReveal'
+import { assetUrl } from '@/utils/assetUrl'
 
 export function Temoignage() {
   const ref = useReveal<HTMLElement>()
@@ -10,7 +11,7 @@ export function Temoignage() {
       aria-label="Témoignage"
     >
       <img
-        src="/images/portrait-stagiaire.webp"
+        src={assetUrl('images/portrait-stagiaire.webp')}
         alt=""
         loading="lazy"
         className="cut h-40 w-40 border border-ink/25 object-cover md:h-52 md:w-52"
