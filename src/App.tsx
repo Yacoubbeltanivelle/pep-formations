@@ -5,6 +5,7 @@ import Home from '@/pages/Home'
 import Catalogue from '@/pages/Catalogue'
 import FicheFormation from '@/pages/FicheFormation'
 import Sessions from '@/pages/Sessions'
+import Contact from '@/pages/Contact'
 import DesignSystem from '@/pages/DesignSystem'
 import DirectionTAFA from '@/pages/DirectionTAFA'
 import NotFound from '@/pages/NotFound'
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/formations" element={<Catalogue />} />
           <Route path="/formations/:slug" element={<FicheFormation />} />
           <Route path="/sessions" element={<Sessions />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="/design" element={<DesignSystem />} />
