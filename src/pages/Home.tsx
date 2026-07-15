@@ -1,4 +1,4 @@
-import { Nav } from '@/components/home/Nav'
+import { Seo } from '@/components/Seo'
 import { Hero } from '@/components/home/Hero'
 import { FormationsPhares } from '@/components/home/FormationsPhares'
 import { StatsInk } from '@/components/home/StatsInk'
@@ -6,13 +6,15 @@ import { EntreprisesViolet } from '@/components/home/EntreprisesViolet'
 import { SessionsTeaser } from '@/components/home/SessionsTeaser'
 import { Temoignage } from '@/components/home/Temoignage'
 import { CtaFinal } from '@/components/home/CtaFinal'
-import { Footer } from '@/components/home/Footer'
 import { Marquee } from '@/components/ui'
 
 export default function Home() {
   return (
     <div className="grain">
-      <Nav />
+      <Seo
+        title="Formations sécurité au travail"
+        description="Organisme de formation sécurité au travail pour entreprises et particuliers, partout en France (maquette de démonstration)."
+      />
       <main>
         <Hero />
         <div className="border-b border-ink/20 py-5" aria-hidden="true">
@@ -33,7 +35,6 @@ export default function Home() {
         <Temoignage />
         <CtaFinal />
       </main>
-      <Footer />
     </div>
   )
 }
