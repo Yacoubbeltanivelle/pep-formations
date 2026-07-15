@@ -40,7 +40,7 @@ export function Hero() {
 
   return (
     <header ref={rootRef} className="aurora-solaire relative overflow-hidden border-b border-ink/20">
-      <div className="relative z-10 mx-auto grid w-[min(100%-3rem,1400px)] items-end gap-10 pt-16 pb-14 lg:grid-cols-[1.5fr_1fr] lg:pt-24 lg:pb-20">
+      <div className="relative z-10 mx-auto grid w-[min(100%-3rem,1400px)] items-start gap-10 py-14 sm:py-16 lg:grid-cols-[1.5fr_1fr] lg:items-center lg:py-14 xl:py-16">
         <div>
           <div className="hero-fade">
             <Kicker>Organisme de formation — Sécurité au travail</Kicker>
@@ -71,7 +71,7 @@ export function Hero() {
           <img
             src="/images/formation-extincteur.webp"
             alt="Stagiaire éteignant un feu réel avec un extincteur lors d'un exercice"
-            className="cut aspect-[4/5] w-full border border-ink/25 object-cover"
+            className="cut h-[clamp(430px,58vh,560px)] w-full border border-ink/25 object-cover"
           />
           <figcaption className="absolute bottom-4 left-4">
             <Badge tone="ink">Exercice sur feu réel</Badge>
